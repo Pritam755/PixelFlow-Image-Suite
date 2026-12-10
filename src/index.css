@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F8FAFC;
+    color: #0F172A;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: #0B1120;
+    color: #F1F5F9;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.checkerboard-bg {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+    linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+    linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+}
+
+.dark .checkerboard-bg {
+  background-color: #0F172A;
+  background-image:
+    linear-gradient(45deg, #1E293B 25%, transparent 25%),
+    linear-gradient(-45deg, #1E293B 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1E293B 75%),
+    linear-gradient(-45deg, transparent 75%, #1E293B 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom range slider styling */
+input[type="range"] {
+  accent-color: #2563EB;
+}
+
+.dark input[type="range"] {
+  accent-color: #3B82F6;
+}
+
+/* Modern 3D spatial depth helpers */
+.scene-3d-stage {
+  perspective: 1100px;
+}
+
+.tilt-3d-surface {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.depth-layer-sm {
+  transform: translateZ(14px);
+}
+
+.depth-layer-md {
+  transform: translateZ(24px);
+}
+
+@keyframes float3dSubtle {
+  0%, 100% {
+    transform: translateZ(22px) translateY(0px) rotateX(0deg);
+  }
+  50% {
+    transform: translateZ(28px) translateY(-5px) rotateX(4deg);
+  }
+}
+
+.animate-float-3d {
+  animation: float3dSubtle 4.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-3d {
+    animation: none;
+  }
+  .tilt-3d-surface {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+

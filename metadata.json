@@ -1,0 +1,6 @@
+{
+  "name": "ImageResizer",
+  "description": "Fast, private, 100% browser-based image resizer, cropper, compressor, converter, and color picker with batch ZIP export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

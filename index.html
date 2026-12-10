@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('imageresizer-theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.style.colorScheme = 'light';
+          } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <title>Resize Image Online Free - Fast Browser Image Resizer</title>
+    <meta
+      name="description"
+      content="Resize, crop, compress, convert, and edit JPG, PNG, and WebP images locally in your browser. 100% private, instant HTML5 Canvas processing with batch ZIP export."
+    />
+    <meta property="og:site_name" content="ImageResizer" />
+    <meta property="og:title" content="Resize Image Online Free - Fast Browser Image Resizer" />
+    <meta
+      property="og:description"
+      content="Resize, crop, compress, convert, and edit JPG, PNG, and WebP images locally in your browser. 100% private, instant HTML5 Canvas processing with batch ZIP export."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Resize Image Online Free - Fast Browser Image Resizer" />
+    <meta
+      name="twitter:description"
+      content="Resize, crop, compress, convert, and edit JPG, PNG, and WebP images locally in your browser with zero server uploads."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "ImageResizer",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "description": "Free, 100% browser-based image resizer, cropper, compressor, format converter, and batch ZIP processor powered by HTML5 Canvas.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F1F5F9] antialiased selection:bg-[#2563EB]/20 selection:text-[#1D4ED8] dark:selection:bg-[#3B82F6]/30 dark:selection:text-[#BFDBFE]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

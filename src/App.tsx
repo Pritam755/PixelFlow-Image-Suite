@@ -1,0 +1,895 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { BatchStrip } from './components/BatchStrip';
+import { EditorSidebar } from './components/EditorSidebar';
+import { Footer } from './components/Footer';
+import { InfoPages } from './components/InfoPages';
+import { LandingView } from './components/LandingView';
+import { Navbar } from './components/Navbar';
+import { PreviewCanvas } from './components/PreviewCanvas';
+import { ResultsView } from './components/ResultsView';
+import {
+  SOCIAL_PRESETS,
+  type CropAspectPreset,
+  type CropRect,
+  type ExportSettings,
+  type ProcessedImageResult,
+  type ResizeSettings,
+  type ResizeUnit,
+  type SampledColor,
+  type ToolMode,
+  type UploadedImage,
+} from './types/editor';
+import {
+  clampCropRect,
+  computeProportionalHeight,
+  computeProportionalWidth,
+  computeTargetOutputDimensions,
+  createCenteredCropRect,
+  getAspectPresetRatio,
+  getTransformedDimensions,
+} from './utils/imageMath';
+import {
+  estimateActiveImageOutput,
+  processSingleImage,
+  readUploadedFile,
+} from './utils/imageProcessor';
+import {
+  getNavPresetById,
+  type NavToolPreset,
+} from './utils/navPresets';
+import {
+  buildHashForPage,
+  buildHashForPreset,
+  getMetadataForRoute,
+  parseHashRoute,
+  type InfoPageId,
+} from './utils/routing';
+import {
+  applyThemeToDocument,
+  getNextTheme,
+  readStoredTheme,
+  type ThemeMode,
+} from './utils/theme';
+
+const ACCEPTED_MIME_TYPES = new Set([
+  'image/jpeg',
+  'image/jpg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+  'image/bmp',
+]);
+
+const DEFAULT_RESIZE: ResizeSettings = {
+  method: 'dimensions',
+  unit: 'px',
+  widthPx: 1200,
+  heightPx: 800,
+  percentage: 100,
+  lockAspectRatio: true,
+  doNotEnlarge: false,
+  presetId: '',
+};
+
+const DEFAULT_EXPORT: ExportSettings = {
+  format: 'original',
+  quality: 85,
+  targetSizeKB: null,
+};
+
+export default function App() {
+  const initialRoute = useMemo(() => parseHashRoute(window.location.hash), []);
+  const initialPreset = useMemo(
+    () =>
+      initialRoute.kind === 'tool'
+        ? getNavPresetById(initialRoute.presetId)
+        : getNavPresetById('image-resizer'),
+    [initialRoute]
+  );
+
+  const [activeInfoPage, setActiveInfoPage] = useState<InfoPageId | null>(
+    initialRoute.kind === 'page' ? initialRoute.pageId : null
+  );
+  const [activePreset, setActivePreset] = useState<NavToolPreset>(initialPreset);
+  const [activeTool, setActiveTool] = useState<ToolMode>(initialPreset.toolMode);
+  const [images, setImages] = useState<UploadedImage[]>([]);
+  const [activeImageId, setActiveImageId] = useState<string | null>(null);
+  const [resizeSettings, setResizeSettings] = useState<ResizeSettings>(DEFAULT_RESIZE);
+  const [hasCustomResize, setHasCustomResize] = useState(false);
+  const [cropPreset, setCropPreset] = useState<CropAspectPreset>('freeform');
+  const [exportSettings, setExportSettings] = useState<ExportSettings>(DEFAULT_EXPORT);
+  const [sampledColors, setSampledColors] = useState<SampledColor[]>([]);
+  const [selectedColor, setSelectedColor] = useState<SampledColor | null>(null);
+  const [theme, setTheme] = useState<ThemeMode>(() => readStoredTheme());
+  const [results, setResults] = useState<ProcessedImageResult[] | null>(null);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    applyThemeToDocument(theme);
+  }, [theme]);
+
+  function handleToggleTheme() {
+    setTheme((prev) => getNextTheme(prev));
+  }
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const imagesRef = useRef<UploadedImage[]>([]);
+  const resultsRef = useRef<ProcessedImageResult[] | null>(null);
+
+  imagesRef.current = images;
+  resultsRef.current = results;
+
+  // Cleanup all object URLs on unmount
+  useEffect(() => {
+    return () => {
+      imagesRef.current.forEach((img) => URL.revokeObjectURL(img.previewUrl));
+      resultsRef.current?.forEach((res) => URL.revokeObjectURL(res.previewUrl));
+    };
+  }, []);
+
+  // Dynamically update document title and SEO meta tags for active tool or info page
+  useEffect(() => {
+    const route = activeInfoPage
+      ? ({ kind: 'page', pageId: activeInfoPage } as const)
+      : ({ kind: 'tool', presetId: activePreset.id } as const);
+    const meta = getMetadataForRoute(route);
+    document.title = meta.title;
+
+    const updateMetaTag = (selector: string, content: string) => {
+      const el = document.querySelector<HTMLMetaElement>(selector);
+      if (el) el.setAttribute('content', content);
+    };
+
+    updateMetaTag('meta[name="description"]', meta.description);
+    updateMetaTag('meta[property="og:title"]', meta.title);
+    updateMetaTag('meta[property="og:description"]', meta.description);
+    updateMetaTag('meta[name="twitter:title"]', meta.title);
+    updateMetaTag('meta[name="twitter:description"]', meta.description);
+  }, [activeInfoPage, activePreset]);
+
+  const activeImage = useMemo(() => {
+    if (images.length === 0) return null;
+    return images.find((img) => img.id === activeImageId) ?? images[0];
+  }, [images, activeImageId]);
+
+  const activeTransformedDims = useMemo(() => {
+    if (!activeImage) return { width: 0, height: 0 };
+    return getTransformedDimensions(
+      activeImage.width,
+      activeImage.height,
+      activeImage.transform.rotation
+    );
+  }, [activeImage]);
+
+  const activeCrop: CropRect = useMemo(() => {
+    if (!activeImage) return { x: 0, y: 0, width: 1, height: 1 };
+    if (activeImage.crop) {
+      return clampCropRect(
+        activeImage.crop,
+        activeTransformedDims.width,
+        activeTransformedDims.height
+      );
+    }
+    return {
+      x: 0,
+      y: 0,
+      width: activeTransformedDims.width,
+      height: activeTransformedDims.height,
+    };
+  }, [activeImage, activeTransformedDims]);
+
+  const shouldApplyResize =
+    activeTool === 'resize' || activeTool === 'bulk-resize' || hasCustomResize;
+
+  // Live debounced output size estimation for the active image
+  const [estimatedOutput, setEstimatedOutput] = useState<{
+    width: number;
+    height: number;
+    estimatedBytes: number | null;
+    isEstimating: boolean;
+  }>({
+    width: 0,
+    height: 0,
+    estimatedBytes: null,
+    isEstimating: false,
+  });
+
+  useEffect(() => {
+    if (!activeImage || results !== null) return;
+
+    const immediateDims = computeTargetOutputDimensions({
+      sourceWidth: activeCrop.width,
+      sourceHeight: activeCrop.height,
+      resize: resizeSettings,
+      applyResize: shouldApplyResize,
+    });
+
+    setEstimatedOutput((prev) => ({
+      width: immediateDims.width,
+      height: immediateDims.height,
+      estimatedBytes: prev.estimatedBytes,
+      isEstimating: true,
+    }));
+
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      estimateActiveImageOutput({
+        image: activeImage,
+        resizeSettings,
+        exportSettings,
+        applyResize: shouldApplyResize,
+      })
+        .then((est) => {
+          if (cancelled) return;
+          setEstimatedOutput({
+            width: est.width,
+            height: est.height,
+            estimatedBytes: est.estimatedBytes,
+            isEstimating: false,
+          });
+        })
+        .catch(() => {
+          if (cancelled) return;
+          setEstimatedOutput((prev) => ({ ...prev, isEstimating: false }));
+        });
+    }, 180);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [activeImage, activeCrop, resizeSettings, exportSettings, shouldApplyResize, results]);
+
+  const handleIngestFiles = useCallback(async (fileList: FileList | File[]) => {
+    setUploadError(null);
+    const incoming = Array.from(fileList);
+    if (incoming.length === 0) return;
+
+    const validFiles = incoming.filter(
+      (f) => ACCEPTED_MIME_TYPES.has(f.type.toLowerCase()) || f.type.startsWith('image/')
+    );
+
+    if (validFiles.length === 0) {
+      setUploadError('Please select valid image files (JPG, PNG, WebP, GIF, or BMP).');
+      return;
+    }
+
+    try {
+      const loaded = await Promise.all(validFiles.map((f) => readUploadedFile(f)));
+      setImages((prev) => {
+        const wasEmpty = prev.length === 0;
+        const next = [...prev, ...loaded];
+        if (wasEmpty && loaded[0]) {
+          setActiveImageId(loaded[0].id);
+          if (!hasCustomResize) {
+            setResizeSettings((r) => ({
+              ...r,
+              widthPx: loaded[0].width,
+              heightPx: loaded[0].height,
+            }));
+          }
+        }
+        return next;
+      });
+      // Return to editor if user adds files from results view
+      setResults((prev) => {
+        prev?.forEach((r) => URL.revokeObjectURL(r.previewUrl));
+        return null;
+      });
+    } catch {
+      setUploadError('One or more selected files could not be decoded as images.');
+    }
+  }, [hasCustomResize]);
+
+  // Clipboard paste support (Ctrl+V)
+  useEffect(() => {
+    function handlePaste(e: ClipboardEvent) {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      const files: File[] = [];
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type.startsWith('image/')) {
+          const f = items[i].getAsFile();
+          if (f) files.push(f);
+        }
+      }
+      if (files.length > 0) {
+        handleIngestFiles(files);
+      }
+    }
+    window.addEventListener('paste', handlePaste);
+    return () => window.removeEventListener('paste', handlePaste);
+  }, [handleIngestFiles]);
+
+  function handleTriggerFilePicker() {
+    fileInputRef.current?.click();
+  }
+
+  const applyPresetConfig = useCallback((preset: NavToolPreset, updateHash: boolean) => {
+    setActiveInfoPage(null);
+    setActivePreset(preset);
+    setActiveTool(preset.toolMode);
+
+    if (updateHash) {
+      const nextHash = buildHashForPreset(preset.id);
+      if (window.location.hash !== nextHash) {
+        window.history.pushState(null, '', nextHash);
+      }
+    }
+
+    if (preset.defaultFormat !== undefined || preset.defaultQuality !== undefined) {
+      setExportSettings((prev) => ({
+        ...prev,
+        format: preset.defaultFormat ?? prev.format,
+        quality: preset.defaultQuality ?? prev.quality,
+      }));
+    }
+
+    if (preset.socialPresetId) {
+      const social = SOCIAL_PRESETS.find((p) => p.id === preset.socialPresetId);
+      if (social) {
+        setHasCustomResize(true);
+        setResizeSettings((prev) => ({
+          ...prev,
+          method: 'dimensions',
+          unit: 'px',
+          widthPx: social.width,
+          heightPx: social.height,
+          lockAspectRatio: false,
+          presetId: social.id,
+        }));
+      }
+    } else if (preset.defaultPercentage !== undefined) {
+      setHasCustomResize(true);
+      setResizeSettings((prev) => ({
+        ...prev,
+        method: 'percentage',
+        percentage: preset.defaultPercentage!,
+        doNotEnlarge: preset.forceAllowEnlarge ? false : prev.doNotEnlarge,
+        presetId: '',
+      }));
+    }
+
+    setResults((prev) => {
+      prev?.forEach((r) => URL.revokeObjectURL(r.previewUrl));
+      return null;
+    });
+  }, []);
+
+  // Apply initial preset settings if user landed directly on a preset hash (e.g. #/png-to-jpg)
+  useEffect(() => {
+    if (initialRoute.kind === 'tool' && initialRoute.presetId !== 'image-resizer') {
+      applyPresetConfig(getNavPresetById(initialRoute.presetId), false);
+    }
+  }, [initialRoute, applyPresetConfig]);
+
+  // Listen for browser Back/Forward hash navigation
+  useEffect(() => {
+    function handleHashChange() {
+      const parsed = parseHashRoute(window.location.hash);
+      if (parsed.kind === 'page') {
+        setActiveInfoPage(parsed.pageId);
+      } else {
+        applyPresetConfig(getNavPresetById(parsed.presetId), false);
+      }
+    }
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, [applyPresetConfig]);
+
+  function handleSelectPreset(preset: NavToolPreset) {
+    applyPresetConfig(preset, true);
+  }
+
+  function handleSelectInfoPage(pageId: InfoPageId) {
+    setActiveInfoPage(pageId);
+    const nextHash = buildHashForPage(pageId);
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, '', nextHash);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleLogoClick() {
+    applyPresetConfig(getNavPresetById('image-resizer'), true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleRemoveImage(id: string) {
+    setImages((prev) => {
+      const target = prev.find((img) => img.id === id);
+      if (target) URL.revokeObjectURL(target.previewUrl);
+      const remaining = prev.filter((img) => img.id !== id);
+      if (activeImageId === id) {
+        const nextActive = remaining[0] ?? null;
+        setActiveImageId(nextActive ? nextActive.id : null);
+        if (nextActive && !hasCustomResize) {
+          setResizeSettings((r) => ({
+            ...r,
+            widthPx: nextActive.width,
+            heightPx: nextActive.height,
+          }));
+        }
+      }
+      if (remaining.length === 0) {
+        setHasCustomResize(false);
+        setSampledColors([]);
+        setSelectedColor(null);
+      }
+      return remaining;
+    });
+  }
+
+  function handleSelectImage(id: string) {
+    setActiveImageId(id);
+    const found = images.find((i) => i.id === id);
+    if (found && !hasCustomResize) {
+      const dims = getTransformedDimensions(
+        found.width,
+        found.height,
+        found.transform.rotation
+      );
+      setResizeSettings((prev) => ({
+        ...prev,
+        widthPx: found.crop ? found.crop.width : dims.width,
+        heightPx: found.crop ? found.crop.height : dims.height,
+      }));
+    }
+  }
+
+  // Resize Handlers
+  function handleChangeWidthPx(widthPx: number) {
+    if (!activeImage) return;
+    setHasCustomResize(true);
+    setResizeSettings((prev) => ({
+      ...prev,
+      widthPx,
+      heightPx: prev.lockAspectRatio
+        ? computeProportionalHeight(widthPx, activeCrop.width, activeCrop.height)
+        : prev.heightPx,
+      presetId: '',
+    }));
+  }
+
+  function handleChangeHeightPx(heightPx: number) {
+    if (!activeImage) return;
+    setHasCustomResize(true);
+    setResizeSettings((prev) => ({
+      ...prev,
+      heightPx,
+      widthPx: prev.lockAspectRatio
+        ? computeProportionalWidth(heightPx, activeCrop.width, activeCrop.height)
+        : prev.widthPx,
+      presetId: '',
+    }));
+  }
+
+  function handleToggleAspectLock() {
+    setResizeSettings((prev) => {
+      const nextLocked = !prev.lockAspectRatio;
+      if (nextLocked && activeImage) {
+        return {
+          ...prev,
+          lockAspectRatio: true,
+          heightPx: computeProportionalHeight(
+            prev.widthPx,
+            activeCrop.width,
+            activeCrop.height
+          ),
+        };
+      }
+      return { ...prev, lockAspectRatio: nextLocked };
+    });
+  }
+
+  function handleApplySocialPreset(presetId: string) {
+    if (!presetId) {
+      setResizeSettings((prev) => ({ ...prev, presetId: '' }));
+      return;
+    }
+    const preset = SOCIAL_PRESETS.find((p) => p.id === presetId);
+    if (!preset) return;
+    setHasCustomResize(true);
+    setResizeSettings((prev) => ({
+      ...prev,
+      method: 'dimensions',
+      unit: 'px',
+      widthPx: preset.width,
+      heightPx: preset.height,
+      lockAspectRatio: false,
+      presetId: preset.id,
+    }));
+  }
+
+  // Crop Handlers
+  function updateActiveImage(updater: (img: UploadedImage) => UploadedImage) {
+    if (!activeImage) return;
+    setImages((prev) => prev.map((img) => (img.id === activeImage.id ? updater(img) : img)));
+  }
+
+  function syncResizeToCrop(nextCrop: CropRect) {
+    setResizeSettings((prev) => {
+      if (!hasCustomResize) {
+        return {
+          ...prev,
+          widthPx: Math.max(1, Math.round(nextCrop.width)),
+          heightPx: Math.max(1, Math.round(nextCrop.height)),
+        };
+      }
+      if (prev.lockAspectRatio && !prev.presetId) {
+        return {
+          ...prev,
+          heightPx: computeProportionalHeight(
+            prev.widthPx,
+            nextCrop.width,
+            nextCrop.height
+          ),
+        };
+      }
+      return prev;
+    });
+  }
+
+  function handleSelectCropPreset(preset: CropAspectPreset) {
+    setCropPreset(preset);
+    if (!activeImage) return;
+    const ratio = getAspectPresetRatio(
+      preset,
+      activeTransformedDims.width,
+      activeTransformedDims.height
+    );
+    const nextCrop = createCenteredCropRect(
+      activeTransformedDims.width,
+      activeTransformedDims.height,
+      ratio
+    );
+    updateActiveImage((img) => ({ ...img, crop: nextCrop }));
+    syncResizeToCrop(nextCrop);
+  }
+
+  function handleChangeCrop(next: CropRect) {
+    const clamped = clampCropRect(
+      next,
+      activeTransformedDims.width,
+      activeTransformedDims.height
+    );
+    updateActiveImage((img) => ({ ...img, crop: clamped }));
+    syncResizeToCrop(clamped);
+  }
+
+  function handleChangeCropField(field: keyof CropRect, value: number) {
+    const draft: CropRect = { ...activeCrop, [field]: value };
+    const ratio = getAspectPresetRatio(
+      cropPreset,
+      activeTransformedDims.width,
+      activeTransformedDims.height
+    );
+    if (ratio && (field === 'width' || field === 'height')) {
+      if (field === 'width') {
+        draft.height = Math.max(1, Math.round(value / ratio));
+      } else {
+        draft.width = Math.max(1, Math.round(value * ratio));
+      }
+    }
+    handleChangeCrop(draft);
+  }
+
+  function handleResetCrop() {
+    setCropPreset('freeform');
+    updateActiveImage((img) => ({ ...img, crop: null }));
+    if (activeImage) {
+      syncResizeToCrop({
+        x: 0,
+        y: 0,
+        width: activeTransformedDims.width,
+        height: activeTransformedDims.height,
+      });
+    }
+  }
+
+  // Transform Handlers
+  function handleRotate(delta: 90 | 270) {
+    if (!activeImage) return;
+    const nextRotation = ((activeImage.transform.rotation + delta) % 360) as
+      | 0
+      | 90
+      | 180
+      | 270;
+    const nextDims = getTransformedDimensions(
+      activeImage.width,
+      activeImage.height,
+      nextRotation
+    );
+    updateActiveImage((img) => ({
+      ...img,
+      crop: null,
+      transform: { ...img.transform, rotation: nextRotation },
+    }));
+    if (!resizeSettings.presetId) {
+      setResizeSettings((prev) => ({
+        ...prev,
+        widthPx: prev.heightPx,
+        heightPx: prev.widthPx,
+      }));
+    }
+    if (cropPreset !== 'freeform') {
+      setCropPreset('freeform');
+    }
+    void nextDims;
+  }
+
+  function handleFlipHorizontal() {
+    updateActiveImage((img) => ({
+      ...img,
+      transform: { ...img.transform, flipHorizontal: !img.transform.flipHorizontal },
+    }));
+  }
+
+  function handleFlipVertical() {
+    updateActiveImage((img) => ({
+      ...img,
+      transform: { ...img.transform, flipVertical: !img.transform.flipVertical },
+    }));
+  }
+
+  function handleResetTransform() {
+    if (!activeImage) return;
+    updateActiveImage((img) => ({
+      ...img,
+      crop: null,
+      transform: { rotation: 0, flipHorizontal: false, flipVertical: false },
+    }));
+    if (!hasCustomResize) {
+      setResizeSettings((prev) => ({
+        ...prev,
+        widthPx: activeImage.width,
+        heightPx: activeImage.height,
+      }));
+    }
+  }
+
+  function handleResetAllEdits() {
+    if (!activeImage) return;
+    setCropPreset('freeform');
+    updateActiveImage((img) => ({
+      ...img,
+      crop: null,
+      transform: { rotation: 0, flipHorizontal: false, flipVertical: false },
+    }));
+    setResizeSettings({
+      ...DEFAULT_RESIZE,
+      widthPx: activeImage.width,
+      heightPx: activeImage.height,
+    });
+    setHasCustomResize(false);
+  }
+
+  // Color Picker Handlers
+  function handlePickColor(color: SampledColor) {
+    setSelectedColor(color);
+    setSampledColors((prev) => {
+      const deduped = prev.filter((c) => c.hex !== color.hex);
+      return [color, ...deduped].slice(0, 12);
+    });
+  }
+
+  // Process Batch via HTML5 Canvas
+  async function handleProcessAll() {
+    if (images.length === 0 || isProcessing || !activeImage) return;
+    setIsProcessing(true);
+    try {
+      const processed: ProcessedImageResult[] = [];
+      for (const img of images) {
+        const res = await processSingleImage({
+          image: img,
+          resizeSettings,
+          exportSettings,
+          activeTool,
+          applyResize: shouldApplyResize,
+          isBatchItem: images.length > 1 && img.id !== activeImage.id,
+          activeReferenceWidth: activeCrop.width,
+          activeReferenceHeight: activeCrop.height,
+        });
+        processed.push(res);
+      }
+
+      setResults((prev) => {
+        prev?.forEach((r) => URL.revokeObjectURL(r.previewUrl));
+        return processed;
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      setUploadError('Could not process one of the images in this browser.');
+    } finally {
+      setIsProcessing(false);
+    }
+  }
+
+  function handleBackToEditor() {
+    setResults((prev) => {
+      prev?.forEach((r) => URL.revokeObjectURL(r.previewUrl));
+      return null;
+    });
+  }
+
+  function handleStartOver() {
+    images.forEach((img) => URL.revokeObjectURL(img.previewUrl));
+    results?.forEach((r) => URL.revokeObjectURL(r.previewUrl));
+    setImages([]);
+    setActiveImageId(null);
+    setResults(null);
+    setResizeSettings(DEFAULT_RESIZE);
+    setHasCustomResize(false);
+    setCropPreset('freeform');
+    setExportSettings(DEFAULT_EXPORT);
+    setSampledColors([]);
+    setSelectedColor(null);
+    setUploadError(null);
+  }
+
+  const viewState = activeInfoPage
+    ? 'info'
+    : results !== null
+    ? 'results'
+    : images.length > 0
+    ? 'editor'
+    : 'landing';
+
+  return (
+    <div
+      className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F1F5F9] transition-colors duration-200"
+      data-app-state={viewState}
+      data-active-tool={activeTool}
+      data-theme={theme}
+    >
+      {/* Hidden Global Multi-File Image Input */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/*"
+        multiple
+        aria-label="Upload image files"
+        className="sr-only"
+        onChange={(e) => {
+          if (e.target.files && e.target.files.length > 0) {
+            setActiveInfoPage(null);
+            handleIngestFiles(e.target.files);
+          }
+          e.target.value = '';
+        }}
+      />
+
+      <Navbar
+        activePreset={activePreset}
+        onSelectPreset={handleSelectPreset}
+        onLogoClick={handleLogoClick}
+        showBreadcrumb={viewState === 'landing'}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+      />
+
+      <main className="flex-1 flex flex-col">
+        {viewState === 'info' && activeInfoPage && (
+          <InfoPages
+            pageId={activeInfoPage}
+            onBackHome={() => {
+              setActiveInfoPage(null);
+              const nextHash = buildHashForPreset(activePreset.id);
+              if (window.location.hash !== nextHash) {
+                window.history.pushState(null, '', nextHash);
+              }
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
+
+        {viewState === 'landing' && (
+          <LandingView
+            activeTool={activeTool}
+            theme={theme}
+            headingOverride={activePreset.heading}
+            subtitleOverride={activePreset.subtitle}
+            onSelectFiles={handleIngestFiles}
+            onTriggerFilePicker={handleTriggerFilePicker}
+            uploadError={uploadError}
+          />
+        )}
+
+        {viewState === 'editor' && activeImage && (
+          <div className="flex-1 flex flex-col">
+            <BatchStrip
+              images={images}
+              activeImageId={activeImage.id}
+              onSelectImage={handleSelectImage}
+              onRemoveImage={handleRemoveImage}
+              onAddMore={handleTriggerFilePicker}
+            />
+
+            <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 flex-1 flex flex-col lg:flex-row items-stretch gap-5 lg:h-[calc(100vh-156px)] lg:min-h-[600px] lg:max-h-[840px]">
+              <EditorSidebar
+                activeTool={activeTool}
+                activeImage={activeImage}
+                imageCount={images.length}
+                resizeSettings={resizeSettings}
+                onChangeWidthPx={handleChangeWidthPx}
+                onChangeHeightPx={handleChangeHeightPx}
+                onToggleAspectLock={handleToggleAspectLock}
+                onChangeUnit={(unit: ResizeUnit) =>
+                  setResizeSettings((prev) => ({ ...prev, unit }))
+                }
+                onChangeResizeMethod={(method) => {
+                  setHasCustomResize(true);
+                  setResizeSettings((prev) => ({ ...prev, method, presetId: '' }));
+                }}
+                onChangePercentage={(percentage) => {
+                  setHasCustomResize(true);
+                  setResizeSettings((prev) => ({ ...prev, percentage }));
+                }}
+                onToggleDoNotEnlarge={() =>
+                  setResizeSettings((prev) => ({
+                    ...prev,
+                    doNotEnlarge: !prev.doNotEnlarge,
+                  }))
+                }
+                onApplySocialPreset={handleApplySocialPreset}
+                cropPreset={cropPreset}
+                onSelectCropPreset={handleSelectCropPreset}
+                activeCrop={activeCrop}
+                onChangeCropField={handleChangeCropField}
+                onResetCrop={handleResetCrop}
+                onRotateLeft={() => handleRotate(270)}
+                onRotateRight={() => handleRotate(90)}
+                onFlipHorizontal={handleFlipHorizontal}
+                onFlipVertical={handleFlipVertical}
+                onResetTransform={handleResetTransform}
+                exportSettings={exportSettings}
+                onChangeExportSettings={(patch) =>
+                  setExportSettings((prev) => ({ ...prev, ...patch }))
+                }
+                sampledColors={sampledColors}
+                selectedColor={selectedColor}
+                onSelectSampledColor={setSelectedColor}
+                onClearSampledColors={() => {
+                  setSampledColors([]);
+                  setSelectedColor(null);
+                }}
+                isProcessing={isProcessing}
+                onProcess={handleProcessAll}
+              />
+
+              <PreviewCanvas
+                activeTool={activeTool}
+                activeImage={activeImage}
+                activeCrop={activeCrop}
+                cropPreset={cropPreset}
+                onChangeCrop={handleChangeCrop}
+                onPickColor={handlePickColor}
+                onResetAllEdits={handleResetAllEdits}
+                estimatedOutput={estimatedOutput}
+              />
+            </div>
+          </div>
+        )}
+
+        {viewState === 'results' && results && (
+          <ResultsView
+            results={results}
+            onBackToEditor={handleBackToEditor}
+            onStartOver={handleStartOver}
+          />
+        )}
+      </main>
+
+      <Footer
+        onSelectPreset={handleSelectPreset}
+        onSelectPage={handleSelectInfoPage}
+      />
+    </div>
+  );
+}
