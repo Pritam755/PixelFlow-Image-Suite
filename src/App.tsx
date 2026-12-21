@@ -10,6 +10,7 @@ import { Footer } from './components/Footer';
 import { InfoPages } from './components/InfoPages';
 import { LandingView } from './components/LandingView';
 import { Navbar } from './components/Navbar';
+import { PdfWorkspace } from './components/PdfWorkspace';
 import { PreviewCanvas } from './components/PreviewCanvas';
 import { ResultsView } from './components/ResultsView';
 import {
@@ -24,6 +25,14 @@ import {
   type ToolMode,
   type UploadedImage,
 } from './types/editor';
+import type {
+  PdfImageSourceItem,
+  PdfPageItem,
+  PdfSourceDocument,
+  PdfToolMode,
+} from './types/pdf';
+import { loadPdfFile } from './utils/pdfEngine';
+import { normalizeRotationDelta, reorderArray } from './utils/pdfMath';
 import {
   clampCropRect,
   computeProportionalHeight,
@@ -110,6 +119,12 @@ export default function App() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
 
+  // PDF Suite State
+  const [pdfDocs, setPdfDocs] = useState<PdfSourceDocument[]>([]);
+  const [pdfPages, setPdfPages] = useState<PdfPageItem[]>([]);
+  const [pdfImageItems, setPdfImageItems] = useState<PdfImageSourceItem[]>([]);
+  const [isLoadingPdf, setIsLoadingPdf] = useState(false);
+
   useEffect(() => {
     applyThemeToDocument(theme);
   }, [theme]);
@@ -119,6 +134,7 @@ export default function App() {
   }
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const pdfFileInputRef = useRef<HTMLInputElement>(null);
   const imagesRef = useRef<UploadedImage[]>([]);
   const resultsRef = useRef<ProcessedImageResult[] | null>(null);
 
@@ -308,7 +324,136 @@ export default function App() {
   }, [handleIngestFiles]);
 
   function handleTriggerFilePicker() {
-    fileInputRef.current?.click();
+    const isPdfAccept =
+      activePreset.workspaceKind === 'pdf' && activePreset.pdfMode !== 'image-to-pdf';
+    if (isPdfAccept) {
+      pdfFileInputRef.current?.click();
+    } else {
+      fileInputRef.current?.click();
+    }
+  }
+
+  const handleIngestPdfFiles = useCallback(async (fileList: FileList | File[]) => {
+    setUploadError(null);
+    const incoming = Array.from(fileList).filter(
+      (f) => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')
+    );
+    if (incoming.length === 0) {
+      setUploadError('Please select valid PDF (.pdf) files.');
+      return;
+    }
+
+    setIsLoadingPdf(true);
+    try {
+      const loadedDocs: PdfSourceDocument[] = [];
+      const loadedPages: PdfPageItem[] = [];
+      for (const file of incoming) {
+        const result = await loadPdfFile(file);
+        loadedDocs.push(result.doc);
+        loadedPages.push(...result.pages);
+      }
+      setPdfDocs((prev) => [...prev, ...loadedDocs]);
+      setPdfPages((prev) => [...prev, ...loadedPages]);
+    } catch {
+      setUploadError('Could not read one or more PDF files in this browser.');
+    } finally {
+      setIsLoadingPdf(false);
+    }
+  }, []);
+
+  const handleIngestPdfImages = useCallback(async (fileList: FileList | File[]) => {
+    setUploadError(null);
+    const incoming = Array.from(fileList).filter(
+      (f) => ACCEPTED_MIME_TYPES.has(f.type.toLowerCase()) || f.type.startsWith('image/')
+    );
+    if (incoming.length === 0) {
+      setUploadError('Please select valid image files (JPG, PNG, WebP, GIF, or BMP).');
+      return;
+    }
+    try {
+      const loaded = await Promise.all(incoming.map((f) => readUploadedFile(f)));
+      const mapped: PdfImageSourceItem[] = loaded.map((img) => ({
+        id: img.id,
+        name: img.name,
+        size: img.size,
+        mimeType: img.mimeType,
+        width: img.width,
+        height: img.height,
+        previewUrl: img.previewUrl,
+        file: img.file,
+      }));
+      setPdfImageItems((prev) => [...prev, ...mapped]);
+    } catch {
+      setUploadError('One or more images could not be decoded.');
+    }
+  }, []);
+
+  function handleChangePdfMode(nextMode: PdfToolMode) {
+    const preset = getNavPresetById(nextMode);
+    applyPresetConfig(preset, true);
+  }
+
+  function handleReorderPdfDocs(fromIndex: number, toIndex: number) {
+    setPdfDocs((prev) => reorderArray(prev, fromIndex, toIndex));
+  }
+
+  function handleRemovePdfDoc(docId: string) {
+    setPdfDocs((prev) => prev.filter((d) => d.id !== docId));
+    setPdfPages((prev) => prev.filter((p) => p.sourceDocId !== docId));
+  }
+
+  function handleReorderPdfPages(fromIndex: number, toIndex: number) {
+    setPdfPages((prev) => reorderArray(prev, fromIndex, toIndex));
+  }
+
+  function handleRotatePdfPage(pageId: string, delta: 90 | 270) {
+    setPdfPages((prev) =>
+      prev.map((p) =>
+        p.id === pageId
+          ? { ...p, rotation: normalizeRotationDelta(p.rotation + delta) }
+          : p
+      )
+    );
+  }
+
+  function handleRotateAllPdfPages(delta: 90 | 270) {
+    setPdfPages((prev) =>
+      prev.map((p) => ({
+        ...p,
+        rotation: normalizeRotationDelta(p.rotation + delta),
+      }))
+    );
+  }
+
+  function handleToggleDeletePdfPage(pageId: string) {
+    setPdfPages((prev) =>
+      prev.map((p) => (p.id === pageId ? { ...p, deleted: !p.deleted } : p))
+    );
+  }
+
+  function handleAddBlankPdfPage() {
+    setPdfPages((prev) => [
+      ...prev,
+      {
+        id: `blank-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+        kind: 'blank',
+        sourcePageIndex: -1,
+        label: 'Blank Page',
+        widthPt: prev[0]?.widthPt ?? 612,
+        heightPt: prev[0]?.heightPt ?? 792,
+        rotation: 0,
+        deleted: false,
+        thumbnailUrl: null,
+      },
+    ]);
+  }
+
+  function handleResetPdfState() {
+    pdfImageItems.forEach((item) => URL.revokeObjectURL(item.previewUrl));
+    setPdfDocs([]);
+    setPdfPages([]);
+    setPdfImageItems([]);
+    setUploadError(null);
   }
 
   const applyPresetConfig = useCallback((preset: NavToolPreset, updateHash: boolean) => {
@@ -733,8 +878,19 @@ export default function App() {
     setUploadError(null);
   }
 
+  const isPdfWorkspaceActive = activePreset.workspaceKind === 'pdf';
+  const activePdfMode: PdfToolMode | undefined = isPdfWorkspaceActive
+    ? activePreset.pdfMode ?? 'pdf-editor'
+    : undefined;
+  const hasPdfWorkspaceFiles =
+    activePdfMode === 'image-to-pdf' ? pdfImageItems.length > 0 : pdfDocs.length > 0;
+
   const viewState = activeInfoPage
     ? 'info'
+    : isPdfWorkspaceActive
+    ? hasPdfWorkspaceFiles
+      ? 'pdf-editor'
+      : 'landing'
     : results !== null
     ? 'results'
     : images.length > 0
@@ -745,7 +901,7 @@ export default function App() {
     <div
       className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F1F5F9] transition-colors duration-200"
       data-app-state={viewState}
-      data-active-tool={activeTool}
+      data-active-tool={isPdfWorkspaceActive ? activePdfMode : activeTool}
       data-theme={theme}
     >
       {/* Hidden Global Multi-File Image Input */}
@@ -759,7 +915,28 @@ export default function App() {
         onChange={(e) => {
           if (e.target.files && e.target.files.length > 0) {
             setActiveInfoPage(null);
-            handleIngestFiles(e.target.files);
+            if (activePdfMode === 'image-to-pdf') {
+              handleIngestPdfImages(e.target.files);
+            } else {
+              handleIngestFiles(e.target.files);
+            }
+          }
+          e.target.value = '';
+        }}
+      />
+
+      {/* Hidden Global Multi-File PDF Input */}
+      <input
+        ref={pdfFileInputRef}
+        type="file"
+        accept="application/pdf,.pdf"
+        multiple
+        aria-label="Upload PDF files"
+        className="sr-only"
+        onChange={(e) => {
+          if (e.target.files && e.target.files.length > 0) {
+            setActiveInfoPage(null);
+            handleIngestPdfFiles(e.target.files);
           }
           e.target.value = '';
         }}
@@ -792,12 +969,49 @@ export default function App() {
         {viewState === 'landing' && (
           <LandingView
             activeTool={activeTool}
+            activePdfMode={activePdfMode}
             theme={theme}
             headingOverride={activePreset.heading}
             subtitleOverride={activePreset.subtitle}
-            onSelectFiles={handleIngestFiles}
+            onSelectFiles={
+              activePdfMode === 'image-to-pdf'
+                ? handleIngestPdfImages
+                : activePdfMode
+                ? handleIngestPdfFiles
+                : handleIngestFiles
+            }
             onTriggerFilePicker={handleTriggerFilePicker}
-            uploadError={uploadError}
+            uploadError={isLoadingPdf ? 'Opening PDF in browser…' : uploadError}
+          />
+        )}
+
+        {viewState === 'pdf-editor' && activePdfMode && (
+          <PdfWorkspace
+            mode={activePdfMode}
+            onChangeMode={handleChangePdfMode}
+            sourceDocs={pdfDocs}
+            pages={pdfPages}
+            imageItems={pdfImageItems}
+            onAddPdfs={() => pdfFileInputRef.current?.click()}
+            onAddImages={() => fileInputRef.current?.click()}
+            onReorderDocs={handleReorderPdfDocs}
+            onRemoveDoc={handleRemovePdfDoc}
+            onReorderPages={handleReorderPdfPages}
+            onRotatePage={handleRotatePdfPage}
+            onRotateAllPages={handleRotateAllPdfPages}
+            onToggleDeletePage={handleToggleDeletePdfPage}
+            onAddBlankPage={handleAddBlankPdfPage}
+            onReorderImages={(from, to) =>
+              setPdfImageItems((prev) => reorderArray(prev, from, to))
+            }
+            onRemoveImage={(id) =>
+              setPdfImageItems((prev) => {
+                const target = prev.find((i) => i.id === id);
+                if (target) URL.revokeObjectURL(target.previewUrl);
+                return prev.filter((i) => i.id !== id);
+              })
+            }
+            onStartOver={handleResetPdfState}
           />
         )}
 

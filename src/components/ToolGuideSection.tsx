@@ -1,13 +1,17 @@
 import { motion } from 'motion/react';
+import { PDF_GUIDES } from '../data/pdfGuides';
 import { TOOL_GUIDES } from '../data/toolGuides';
 import type { ToolMode } from '../types/editor';
+import type { PdfToolMode } from '../types/pdf';
 
 interface ToolGuideSectionProps {
   activeTool: ToolMode;
+  activePdfMode?: PdfToolMode;
 }
 
-export function ToolGuideSection({ activeTool }: ToolGuideSectionProps) {
-  const guide = TOOL_GUIDES[activeTool];
+export function ToolGuideSection({ activeTool, activePdfMode }: ToolGuideSectionProps) {
+  const guide = activePdfMode ? PDF_GUIDES[activePdfMode] : TOOL_GUIDES[activeTool];
+  const animKey = activePdfMode ?? activeTool;
 
   return (
     <section
@@ -16,7 +20,7 @@ export function ToolGuideSection({ activeTool }: ToolGuideSectionProps) {
       className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0B1120] scene-3d-stage"
     >
       <motion.div
-        key={activeTool}
+        key={animKey}
         initial={{ opacity: 0, y: 12, rotateX: 5 }}
         animate={{ opacity: 1, y: 0, rotateX: 0 }}
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}

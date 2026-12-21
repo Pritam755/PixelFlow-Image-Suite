@@ -30,6 +30,17 @@ const PRESET_LINKS: { presetId: string; label: string }[] = [
   { presetId: 'preset-youtube-thumbnail', label: 'YouTube Thumbnail' },
 ];
 
+const PDF_LINKS: { presetId: string; label: string }[] = [
+  { presetId: 'pdf-editor', label: 'PDF Editor' },
+  { presetId: 'merge-pdf', label: 'Merge PDF' },
+  { presetId: 'split-pdf', label: 'Split & Extract' },
+  { presetId: 'rotate-pdf', label: 'Rotate & Organize' },
+  { presetId: 'watermark-pdf', label: 'Watermark & Numbers' },
+  { presetId: 'sign-pdf', label: 'Sign PDF' },
+  { presetId: 'pdf-to-image', label: 'PDF to Images' },
+  { presetId: 'image-to-pdf', label: 'Images to PDF' },
+];
+
 const LEGAL_LINKS: { pageId: InfoPageId; label: string }[] = [
   { pageId: 'about', label: 'About Us' },
   { pageId: 'privacy', label: 'Privacy Policy' },
@@ -43,10 +54,10 @@ export function Footer({ onSelectPreset, onSelectPage }: FooterProps) {
       aria-label="Site footer"
       className="bg-white dark:bg-[#0F172A] border-t border-[#E2E8F0] dark:border-[#1E293B] mt-auto transition-colors duration-200"
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-8">
           {/* Brand Summary Column */}
-          <div className="space-y-3">
+          <div className="space-y-3 sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2.5 text-[#0F172A] dark:text-[#F8FAFC]">
               <span
                 className="w-7 h-7 rounded-lg bg-[#2563EB] flex items-center justify-center shrink-0"
@@ -66,7 +77,7 @@ export function Footer({ onSelectPreset, onSelectPage }: FooterProps) {
               <span className="text-base font-bold tracking-tight">ImageResizer</span>
             </div>
             <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
-              Free, fast, browser-based image resizing, cropping, compression, and format conversion powered locally by HTML5 Canvas.
+              Free, fast, browser-based image and PDF editing powered locally in your browser.
             </p>
             <p className="text-xs font-medium text-[#166534] dark:text-[#86EFAC]">
               Files never leave your device.
@@ -97,7 +108,31 @@ export function Footer({ onSelectPreset, onSelectPage }: FooterProps) {
             </ul>
           </div>
 
-          {/* Column 2: Converters & Quick Presets */}
+          {/* Column 2: PDF Tools */}
+          <div>
+            <h2 className="text-xs font-bold text-[#0F172A] dark:text-[#F1F5F9] tracking-wide mb-3.5">
+              PDF Tools
+            </h2>
+            <ul className="space-y-2.5">
+              {PDF_LINKS.map((item) => (
+                <li key={item.presetId}>
+                  <a
+                    href={buildHashForPreset(item.presetId)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectPreset(getNavPresetById(item.presetId));
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="text-sm text-[#475569] dark:text-[#94A3B8] hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Converters & Quick Presets */}
           <div>
             <h2 className="text-xs font-bold text-[#0F172A] dark:text-[#F1F5F9] tracking-wide mb-3.5">
               Converters &amp; Presets
@@ -121,7 +156,7 @@ export function Footer({ onSelectPreset, onSelectPage }: FooterProps) {
             </ul>
           </div>
 
-          {/* Column 3: Company & Legal */}
+          {/* Column 4: Company & Legal */}
           <div>
             <h2 className="text-xs font-bold text-[#0F172A] dark:text-[#F1F5F9] tracking-wide mb-3.5">
               Company &amp; Legal
@@ -149,7 +184,7 @@ export function Footer({ onSelectPreset, onSelectPage }: FooterProps) {
         {/* Quiet Copyright Strip */}
         <div className="mt-10 pt-6 border-t border-[#E2E8F0] dark:border-[#1E293B] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#64748B] dark:text-[#64748B]">
           <p>© {new Date().getFullYear()} ImageResizer. All rights reserved.</p>
-          <p>100% Client-Side HTML5 Canvas Utility · Zero Account Sign-Ups</p>
+          <p>100% Client-Side Browser Utility · Zero Account Sign-Ups</p>
         </div>
       </div>
     </footer>

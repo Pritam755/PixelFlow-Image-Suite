@@ -1,12 +1,15 @@
 import type { ExportFormat, ToolMode } from '../types/editor';
+import type { PdfToolMode } from '../types/pdf';
 
-export type NavCategoryId = 'resize' | 'crop' | 'compress' | 'convert' | 'more';
+export type NavCategoryId = 'resize' | 'crop' | 'compress' | 'convert' | 'pdf' | 'more';
 
 export interface NavToolPreset {
   id: string;
   label: string;
   category: NavCategoryId;
   toolMode: ToolMode;
+  workspaceKind?: 'image' | 'pdf';
+  pdfMode?: PdfToolMode;
   heading: string;
   subtitle: string;
   defaultFormat?: ExportFormat;
@@ -313,6 +316,111 @@ export const NAV_MENUS: NavMenuCategory[] = [
               'Shrink JPEG photos into fast-loading WebP files with adjustable quality — zero uploads required.',
             defaultFormat: 'image/webp',
             defaultQuality: 82,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'pdf',
+    label: 'PDF',
+    layout: 'two-column',
+    columns: [
+      {
+        heading: 'Edit & Sign',
+        items: [
+          {
+            id: 'pdf-editor',
+            label: 'PDF Editor',
+            category: 'pdf',
+            toolMode: 'resize',
+            workspaceKind: 'pdf',
+            pdfMode: 'pdf-editor',
+            heading: 'Edit PDF files online for free.',
+            subtitle:
+              'Add text, highlights, shapes, drawings, and signatures or rotate, delete, and reorder pages directly inside your browser — zero uploads required.',
+          },
+          {
+            id: 'sign-pdf',
+            label: 'Sign PDF',
+            category: 'pdf',
+            toolMode: 'resize',
+            workspaceKind: 'pdf',
+            pdfMode: 'sign-pdf',
+            heading: 'Sign PDF documents online for free.',
+            subtitle:
+              'Draw or type your signature locally and place it anywhere on your PDF pages with complete privacy.',
+          },
+          {
+            id: 'watermark-pdf',
+            label: 'Watermark & Numbers',
+            category: 'pdf',
+            toolMode: 'resize',
+            workspaceKind: 'pdf',
+            pdfMode: 'watermark-pdf',
+            heading: 'Add watermarks and page numbers to PDF.',
+            subtitle:
+              'Stamp custom diagonal watermarks and automatic page numbering across every page locally in your browser.',
+          },
+          {
+            id: 'rotate-pdf',
+            label: 'Rotate & Organize PDF',
+            category: 'pdf',
+            toolMode: 'resize',
+            workspaceKind: 'pdf',
+            pdfMode: 'rotate-pdf',
+            heading: 'Rotate, reorder, and delete PDF pages.',
+            subtitle:
+              'Fix sideways scans, rearrange page order, remove blank sheets, or insert blank pages without leaving your browser.',
+          },
+        ],
+      },
+      {
+        heading: 'Combine & Convert',
+        items: [
+          {
+            id: 'merge-pdf',
+            label: 'Merge PDF',
+            category: 'pdf',
+            toolMode: 'resize',
+            workspaceKind: 'pdf',
+            pdfMode: 'merge-pdf',
+            heading: 'Merge multiple PDF files into one.',
+            subtitle:
+              'Combine reports, invoices, and scanned PDFs in any order into a single clean document locally in your browser.',
+          },
+          {
+            id: 'split-pdf',
+            label: 'Split & Extract PDF',
+            category: 'pdf',
+            toolMode: 'resize',
+            workspaceKind: 'pdf',
+            pdfMode: 'split-pdf',
+            heading: 'Split PDF or extract specific pages.',
+            subtitle:
+              'Select pages visually or enter ranges like 1-3, 5 to export one new PDF or individual files inside a ZIP archive.',
+          },
+          {
+            id: 'pdf-to-image',
+            label: 'PDF to Images',
+            category: 'pdf',
+            toolMode: 'resize',
+            workspaceKind: 'pdf',
+            pdfMode: 'pdf-to-image',
+            heading: 'Convert PDF pages to PNG, JPG, or WebP.',
+            subtitle:
+              'Render every or selected PDF pages locally at up to 3× crisp resolution and download individually or as a ZIP.',
+          },
+          {
+            id: 'image-to-pdf',
+            label: 'Images to PDF',
+            category: 'pdf',
+            toolMode: 'resize',
+            workspaceKind: 'pdf',
+            pdfMode: 'image-to-pdf',
+            heading: 'Convert images to a multi-page PDF.',
+            subtitle:
+              'Turn JPG, PNG, and WebP photos into a neatly formatted PDF with custom paper size, orientation, and margins.',
           },
         ],
       },

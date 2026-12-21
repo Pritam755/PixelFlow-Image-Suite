@@ -25,6 +25,14 @@ const PRESET_TO_SLUG: Record<string, string> = {
   'bulk-resize': 'bulk-resize',
   'rotate-image': 'rotate',
   'color-picker': 'color-picker',
+  'pdf-editor': 'pdf-editor',
+  'merge-pdf': 'merge-pdf',
+  'split-pdf': 'split-pdf',
+  'rotate-pdf': 'rotate-pdf',
+  'watermark-pdf': 'watermark-pdf',
+  'sign-pdf': 'sign-pdf',
+  'pdf-to-image': 'pdf-to-image',
+  'image-to-pdf': 'image-to-pdf',
 };
 
 const SLUG_TO_PRESET: Record<string, string> = {
@@ -43,6 +51,20 @@ const SLUG_TO_PRESET: Record<string, string> = {
   'rotate-image': 'rotate-image',
   'flip-image': 'flip-image',
   'color-picker': 'color-picker',
+  pdf: 'pdf-editor',
+  'edit-pdf': 'pdf-editor',
+  'pdf-editor': 'pdf-editor',
+  'merge-pdf': 'merge-pdf',
+  'split-pdf': 'split-pdf',
+  'rotate-pdf': 'rotate-pdf',
+  'organize-pdf': 'rotate-pdf',
+  'watermark-pdf': 'watermark-pdf',
+  'sign-pdf': 'sign-pdf',
+  'pdf-to-image': 'pdf-to-image',
+  'pdf-to-jpg': 'pdf-to-image',
+  'pdf-to-png': 'pdf-to-image',
+  'image-to-pdf': 'image-to-pdf',
+  'jpg-to-pdf': 'image-to-pdf',
 };
 
 for (const preset of ALL_NAV_PRESETS) {
@@ -119,6 +141,46 @@ const TOOL_SEO_METADATA: Record<string, PageMetadata> = {
     title: 'Image Color Picker Online - Extract HEX, RGB & HSL Values',
     description:
       'Inspect any pixel locally from an uploaded image to copy accurate HEX, RGB, and HSL color codes and build a custom swatch palette.',
+  },
+  'pdf-editor': {
+    title: 'Free PDF Editor Online - Annotate, Sign & Edit PDF Locally',
+    description:
+      'Edit PDF files directly in your browser. Add text, highlights, shapes, freehand drawings, signatures, and reorganize pages with zero uploads.',
+  },
+  'merge-pdf': {
+    title: 'Merge PDF Online Free - Combine Multiple PDFs Locally',
+    description:
+      'Combine multiple PDF documents in any order into one clean file directly inside your browser without uploading a single byte.',
+  },
+  'split-pdf': {
+    title: 'Split & Extract PDF Pages Online Free - Private Browser Tool',
+    description:
+      'Extract selected pages or split a PDF into individual files packaged as a ZIP archive locally inside your browser.',
+  },
+  'rotate-pdf': {
+    title: 'Rotate & Organize PDF Pages Online Free',
+    description:
+      'Rotate individual or all PDF pages 90°, reorder pages, remove blank sheets, and insert blank pages locally in your browser.',
+  },
+  'watermark-pdf': {
+    title: 'Add Watermark & Page Numbers to PDF Online Free',
+    description:
+      'Stamp custom text watermarks and automatic page numbers across multi-page PDF documents privately inside your browser.',
+  },
+  'sign-pdf': {
+    title: 'Sign PDF Online Free - Draw or Type Your Signature Locally',
+    description:
+      'Add a drawn or typed signature to any PDF document directly in your browser. Zero uploads, zero accounts.',
+  },
+  'pdf-to-image': {
+    title: 'PDF to Images Converter - Export PDF to PNG, JPG & WebP',
+    description:
+      'Convert PDF pages to high-resolution PNG, JPG, or WebP images locally and download individually or as a ZIP archive.',
+  },
+  'image-to-pdf': {
+    title: 'Images to PDF Converter - JPG, PNG & WebP to PDF Free',
+    description:
+      'Combine JPG, PNG, and WebP images into a clean A4, US Letter, or fit-to-image PDF document locally inside your browser.',
   },
 };
 

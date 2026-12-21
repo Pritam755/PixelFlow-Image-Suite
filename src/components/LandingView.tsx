@@ -1,6 +1,7 @@
 import { useState, type DragEvent } from 'react';
 import {
   ChevronDown,
+  FileText,
   FolderOpen,
   Globe,
   ShieldCheck,
@@ -11,6 +12,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { ToolMode } from '../types/editor';
+import type { PdfToolMode } from '../types/pdf';
 import type { ThemeMode } from '../utils/theme';
 import { Hero3DCanvas } from './Hero3DCanvas';
 import { Tilt3DCard } from './Tilt3DCard';
@@ -18,6 +20,7 @@ import { ToolGuideSection } from './ToolGuideSection';
 
 interface LandingViewProps {
   activeTool: ToolMode;
+  activePdfMode?: PdfToolMode;
   theme: ThemeMode;
   headingOverride?: string;
   subtitleOverride?: string;
@@ -161,6 +164,7 @@ const FAQ_ITEMS = [
 
 export function LandingView({
   activeTool,
+  activePdfMode,
   theme,
   headingOverride,
   subtitleOverride,
@@ -170,11 +174,16 @@ export function LandingView({
 }: LandingViewProps) {
   const [isDragging, setIsDragging] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const isPdfAcceptMode = Boolean(activePdfMode && activePdfMode !== 'image-to-pdf');
   const baseCopy = TOOL_COPY[activeTool];
   const copy = {
     heading: headingOverride ?? baseCopy.heading,
     subtitle: subtitleOverride ?? baseCopy.subtitle,
-    ctaLabel: baseCopy.ctaLabel,
+    ctaLabel: isPdfAcceptMode
+      ? activePdfMode === 'merge-pdf'
+        ? 'Select PDF Files'
+        : 'Select PDF'
+      : baseCopy.ctaLabel,
   };
 
   function handleDragOver(e: DragEvent<HTMLDivElement>) {
@@ -262,25 +271,29 @@ export function LandingView({
                     className="animate-float-3d w-16 h-16 rounded-2xl bg-[#EFF6FF] dark:bg-[#1E3A8A]/40 text-[#2563EB] dark:text-[#60A5FA] border border-[#DBEAFE] dark:border-[#2563EB]/40 shadow-[0_10px_20px_-10px_rgba(37,99,235,0.35)] flex items-center justify-center mb-6"
                     aria-hidden="true"
                   >
-                    <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-                      <rect
-                        x="4"
-                        y="6"
-                        width="28"
-                        height="24"
-                        rx="4"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                      />
-                      <circle cx="13" cy="14" r="2.5" fill="currentColor" />
-                      <path
-                        d="M6 26L13.5 18.5C14.3 17.7 15.6 17.7 16.4 18.5L21 23.1L24.2 19.9C25 19.1 26.3 19.1 27.1 19.9L31 23.8"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                    {isPdfAcceptMode ? (
+                      <FileText className="w-8 h-8" />
+                    ) : (
+                      <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                        <rect
+                          x="4"
+                          y="6"
+                          width="28"
+                          height="24"
+                          rx="4"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                        />
+                        <circle cx="13" cy="14" r="2.5" fill="currentColor" />
+                        <path
+                          d="M6 26L13.5 18.5C14.3 17.7 15.6 17.7 16.4 18.5L21 23.1L24.2 19.9C25 19.1 26.3 19.1 27.1 19.9L31 23.8"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    )}
                   </div>
 
                   <button
@@ -293,10 +306,14 @@ export function LandingView({
                   </button>
 
                   <p className="mt-4 text-sm font-medium text-[#475569] dark:text-[#CBD5E1]">
-                    or, drag and drop images here — Supports JPG, PNG, WebP, GIF, BMP
+                    {isPdfAcceptMode
+                      ? 'or, drag and drop PDF files here — Processed 100% locally in your browser'
+                      : 'or, drag and drop images here — Supports JPG, PNG, WebP, GIF, BMP'}
                   </p>
                   <p className="mt-1.5 text-xs text-[#64748B] dark:text-[#94A3B8]">
-                    Select single or multiple files at once · You can also paste from clipboard (Ctrl+V)
+                    {isPdfAcceptMode
+                      ? 'Select one or multiple PDF files · Zero server uploads or account required'
+                      : 'Select single or multiple files at once · You can also paste from clipboard (Ctrl+V)'}
                   </p>
 
                   {uploadError && (
@@ -361,7 +378,7 @@ export function LandingView({
       </section>
 
       {/* Tool-Specific Educational Guide & Reference Tables */}
-      <ToolGuideSection activeTool={activeTool} />
+      <ToolGuideSection activeTool={activeTool} activePdfMode={activePdfMode} />
 
       {/* 6-Card Feature Grid (3x2 desktop, 1-col mobile) with 3D Tilt Depth */}
       <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A]">

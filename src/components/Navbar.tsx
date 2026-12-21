@@ -234,7 +234,7 @@ export function Navbar({
 
           {/* Right: Browser Privacy Badge, Theme Toggle & Mobile Drawer Trigger */}
           <div className="flex items-center gap-2 shrink-0">
-            <div className="hidden lg:inline-flex items-center px-3 py-1 rounded-full bg-[#DCFCE7] dark:bg-[#052E16] text-[#166534] dark:text-[#86EFAC] border border-transparent dark:border-[#166534]/50 text-xs font-semibold whitespace-nowrap shrink-0">
+            <div className="hidden xl:inline-flex items-center px-3 py-1 rounded-full bg-[#DCFCE7] dark:bg-[#052E16] text-[#166534] dark:text-[#86EFAC] border border-transparent dark:border-[#166534]/50 text-xs font-semibold whitespace-nowrap shrink-0">
               100% Browser-Based • Private
             </div>
 

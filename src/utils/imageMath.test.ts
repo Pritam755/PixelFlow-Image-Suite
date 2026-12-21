@@ -120,7 +120,8 @@ test('navigation presets have unique IDs and valid social preset references', as
   );
   const { SOCIAL_PRESETS } = await import('../types/editor');
 
-  assert.equal(NAV_MENUS.length, 5);
+  assert.equal(NAV_MENUS.length, 6);
+  assert.ok(NAV_MENUS.some((m) => m.id === 'pdf'));
   const ids = new Set(ALL_NAV_PRESETS.map((p) => p.id));
   assert.equal(ids.size, ALL_NAV_PRESETS.length);
 
@@ -152,6 +153,9 @@ test('hash routing parses tool routes, legal pages, and resolves SEO metadata', 
   assert.deepEqual(parseHashRoute('#/bulk-resize'), { kind: 'tool', presetId: 'bulk-resize' });
   assert.deepEqual(parseHashRoute('#/rotate'), { kind: 'tool', presetId: 'rotate-image' });
   assert.deepEqual(parseHashRoute('#/png-to-jpg'), { kind: 'tool', presetId: 'png-to-jpg' });
+  assert.deepEqual(parseHashRoute('#/pdf-editor'), { kind: 'tool', presetId: 'pdf-editor' });
+  assert.deepEqual(parseHashRoute('#/merge-pdf'), { kind: 'tool', presetId: 'merge-pdf' });
+  assert.deepEqual(parseHashRoute('#/split-pdf'), { kind: 'tool', presetId: 'split-pdf' });
   assert.deepEqual(parseHashRoute('#/about'), { kind: 'page', pageId: 'about' });
   assert.deepEqual(parseHashRoute('#/privacy'), { kind: 'page', pageId: 'privacy' });
   assert.deepEqual(parseHashRoute('#/terms'), { kind: 'page', pageId: 'terms' });
