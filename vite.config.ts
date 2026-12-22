@@ -15,8 +15,8 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
-          name: 'PixelFlow - Image, PDF & Resume Suite',
-          short_name: 'PixelFlow',
+          name: 'PixelFlows - Image, PDF & Resume Suite',
+          short_name: 'PixelFlows',
           description:
             'Free, 100% browser-based image editing, PDF tools, and ATS-friendly resume builder.',
           theme_color: '#0B1120',
@@ -49,6 +49,14 @@ export default defineConfig(() => {
         workbox: {
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,mjs,woff,woff2}'],
+          globIgnores: ['**/og-image.png'],
+          navigateFallbackDenylist: [
+            /^\/robots\.txt$/,
+            /^\/sitemap\.xml$/,
+            /^\/browserconfig\.xml$/,
+            /^\/BingSiteAuth\.xml$/,
+            /^\/[a-f0-9-]{8,}\.txt$/i,
+          ],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

@@ -1,0 +1,12 @@
+# PixelFlows crawler policy for Bingbot and all search engines
+User-agent: Bingbot
+Allow: /
+
+User-agent: msnbot
+Allow: /
+
+User-agent: *
+Allow: /
+
+# Update this URL if you connect a custom domain
+Sitemap: https://ais-pre-bdxs5lt4y3hwef5stvvutg-1075644423843.asia-southeast1.run.app/sitemap.xml

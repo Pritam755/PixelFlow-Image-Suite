@@ -499,7 +499,7 @@ export async function generateResumePdfBlob(data: ResumeData): Promise<Blob> {
   }
 
   doc.setTitle(`${fullName} - Resume`);
-  doc.setCreator('PixelFlow Resume Builder');
+  doc.setCreator('PixelFlows Resume Builder');
 
   const pdfBytes = await doc.save();
   const copy = new Uint8Array(pdfBytes.byteLength);

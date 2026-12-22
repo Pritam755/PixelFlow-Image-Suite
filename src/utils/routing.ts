@@ -187,7 +187,7 @@ const TOOL_SEO_METADATA: Record<string, PageMetadata> = {
       'Combine JPG, PNG, and WebP images into a clean A4, US Letter, or fit-to-image PDF document locally inside your browser.',
   },
   'resume-builder': {
-    title: 'Free Resume Builder - Create ATS-Friendly PDF Resumes | PixelFlow',
+    title: 'Free Resume Builder - Create ATS-Friendly PDF Resumes | PixelFlows',
     description:
       'Build clean, modern, ATS-friendly resumes directly inside your browser. Choose templates, customize colors, auto-save drafts locally, and download crisp vector PDFs.',
   },
@@ -195,24 +195,24 @@ const TOOL_SEO_METADATA: Record<string, PageMetadata> = {
 
 const PAGE_SEO_METADATA: Record<InfoPageId, PageMetadata> = {
   about: {
-    title: 'About Us - PixelFlow Browser Utility Suite',
+    title: 'About Us - PixelFlows Browser Utility Suite',
     description:
-      'Learn about PixelFlow’s mission to deliver fast, private, free image editing, PDF tools, and resume building powered 100% locally in your browser.',
+      'Learn about PixelFlows’ mission to deliver fast, private, free image editing, PDF tools, and resume building powered 100% locally in your browser.',
   },
   privacy: {
-    title: 'Privacy Policy - PixelFlow Local Browser Processing',
+    title: 'Privacy Policy - PixelFlows Local Browser Processing',
     description:
-      'Read how PixelFlow keeps your files 100% private in local browser memory, plus transparent disclosures on analytics, storage, and ad cookies.',
+      'Read how PixelFlows keeps your files 100% private in local browser memory, plus transparent disclosures on analytics, storage, and ad cookies.',
   },
   terms: {
-    title: 'Terms of Service - PixelFlow',
+    title: 'Terms of Service - PixelFlows',
     description:
-      'Review PixelFlow’s acceptable use terms, user intellectual property ownership rights, warranty disclaimers, and limitation of liability.',
+      'Review PixelFlows’ acceptable use terms, user intellectual property ownership rights, warranty disclaimers, and limitation of liability.',
   },
   contact: {
-    title: 'Contact Support - PixelFlow',
+    title: 'Contact Support - PixelFlows',
     description:
-      'Get in touch with the PixelFlow team for support, bug reports, or feature feedback. Direct email support and fast response times.',
+      'Get in touch with the PixelFlows team for support, bug reports, or feature feedback. Direct email support and fast response times.',
   },
 };
 
@@ -226,7 +226,7 @@ export function getMetadataForRoute(route: AppRoute): PageMetadata {
 
   const preset: NavToolPreset = getNavPresetById(route.presetId);
   return {
-    title: `${preset.label} Online Free - PixelFlow`,
+    title: `${preset.label} Online Free - PixelFlows`,
     description: preset.subtitle,
   };
 }

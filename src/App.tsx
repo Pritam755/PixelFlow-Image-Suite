@@ -169,6 +169,14 @@ export default function App() {
     updateMetaTag('meta[property="og:description"]', meta.description);
     updateMetaTag('meta[name="twitter:title"]', meta.title);
     updateMetaTag('meta[name="twitter:description"]', meta.description);
+
+    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    const ogImageUrl = `${window.location.origin}/og-image.png`;
+    const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
+    updateMetaTag('meta[property="og:url"]', canonicalUrl);
+    updateMetaTag('meta[property="og:image"]', ogImageUrl);
+    updateMetaTag('meta[name="twitter:image"]', ogImageUrl);
   }, [activeInfoPage, activePreset]);
 
   const activeImage = useMemo(() => {

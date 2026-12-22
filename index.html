@@ -3,13 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="bingbot" content="index, follow" />
+    <meta name="author" content="PixelFlows" />
+    <meta name="application-name" content="PixelFlows" />
+    <!-- Bing Webmaster Tools Verification: uncomment and paste your code from bing.com/webmasters -->
+    <!-- <meta name="msvalidate.01" content="YOUR_BING_VERIFICATION_CODE" /> -->
     <meta name="theme-color" content="#0B1120" />
+    <meta name="msapplication-TileColor" content="#0B1120" />
+    <meta name="msapplication-TileImage" content="/pwa-192x192.png" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="PixelFlow" />
+    <meta name="apple-mobile-web-app-title" content="PixelFlows" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="canonical" id="canonical-link" href="https://ais-pre-bdxs5lt4y3hwef5stvvutg-1075644423843.asia-southeast1.run.app/" />
     <script>
       (function () {
         try {
@@ -26,37 +37,123 @@
         }
       })();
     </script>
-    <title>PixelFlow - Free Browser Image, PDF &amp; Resume Suite</title>
+    <title>PixelFlows – Free Image, PDF &amp; Resume Builder Suite</title>
     <meta
       name="description"
-      content="Resize, crop, compress, convert images, edit PDFs, and build ATS-friendly resumes locally in your browser. 100% private with zero uploads."
+      content="Resize, crop, compress, and convert images, edit PDFs, and build ATS-friendly resumes privately in your browser with PixelFlows. Free, no uploads."
     />
-    <meta property="og:site_name" content="PixelFlow" />
-    <meta property="og:title" content="PixelFlow - Free Browser Image, PDF & Resume Suite" />
+    <meta property="og:site_name" content="PixelFlows" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ais-pre-bdxs5lt4y3hwef5stvvutg-1075644423843.asia-southeast1.run.app/" />
+    <meta property="og:title" content="PixelFlows – Free Image, PDF & Resume Builder Suite" />
     <meta
       property="og:description"
-      content="Resize, crop, compress, convert images, edit PDFs, and build ATS-friendly resumes locally in your browser. 100% private with zero uploads."
+      content="Resize, crop, compress, and convert images, edit PDFs, and build ATS-friendly resumes privately in your browser with PixelFlows. Free, no uploads."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="PixelFlows - Free Browser-Based Image, PDF, and Resume Builder Suite" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="PixelFlow - Free Browser Image, PDF & Resume Suite" />
+    <meta name="twitter:title" content="PixelFlows – Free Image, PDF & Resume Builder Suite" />
     <meta
       name="twitter:description"
-      content="Resize, crop, compress, convert images, edit PDFs, and build ATS-friendly resumes locally in your browser with zero server uploads."
+      content="Resize, crop, compress, and convert images, edit PDFs, and build ATS-friendly resumes privately in your browser with PixelFlows. Free, no uploads."
     />
+    <meta name="twitter:image" content="/og-image.png" />
+    <meta name="twitter:image:alt" content="PixelFlows - Free Browser-Based Image, PDF, and Resume Builder Suite" />
+    <script>
+      (function () {
+        try {
+          var pageUrl = window.location.origin + window.location.pathname;
+          var canonical = document.getElementById('canonical-link');
+          if (canonical) canonical.setAttribute('href', pageUrl);
+          var ogUrl = document.querySelector('meta[property="og:url"]');
+          if (ogUrl) ogUrl.setAttribute('content', pageUrl);
+          var ogImg = document.querySelector('meta[property="og:image"]');
+          if (ogImg) ogImg.setAttribute('content', window.location.origin + '/og-image.png');
+          var twImg = document.querySelector('meta[name="twitter:image"]');
+          if (twImg) twImg.setAttribute('content', window.location.origin + '/og-image.png');
+        } catch (e) {}
+      })();
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "PixelFlow",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "All",
-        "description": "Free, 100% browser-based image resizer, cropper, compressor, format converter, PDF editor, and resume builder.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "PixelFlows",
+            "description": "Free, 100% browser-based image editing, PDF toolkit, and ATS-friendly resume builder."
+          },
+          {
+            "@type": "WebApplication",
+            "name": "PixelFlows",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Requires a modern browser with HTML5 Canvas support.",
+            "description": "Resize, crop, compress, and convert images, edit PDFs, and build ATS-friendly resumes privately in your browser with zero server uploads.",
+            "featureList": [
+              "Resize and bulk resize JPG, PNG, WebP, GIF, and BMP images",
+              "Crop images with exact aspect ratio presets",
+              "Compress images with quality slider and target KB optimization",
+              "Convert between JPG, PNG, and WebP locally",
+              "Edit, merge, split, rotate, watermark, and sign PDF documents",
+              "Build and export ATS-friendly vector PDF resumes"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Which image formats are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can open JPG/JPEG, PNG, WebP, GIF, and BMP images directly from your device. You can export your edited images in their original format or convert them to JPG, PNG, or WebP."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my photos uploaded to a server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Every operation runs 100% locally inside your browser using HTML5 Canvas APIs and in-memory file blobs. Your files never leave your computer or phone."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is transparency handled when resizing or converting?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Alpha transparency is fully preserved when exporting to PNG or WebP. When exporting a transparent image to JPG (which does not support transparency), transparent areas are cleanly filled with solid white (#FFFFFF) instead of turning black."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does the Target File Size (KB) feature work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "When you enter a target KB size for JPG or WebP exports, the editor runs a fast binary-search quality optimization loop on the canvas to find the highest visual quality that fits at or just under your target file size."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I resize or convert multiple images at the same time?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Select or drop multiple files at once to open them in the batch workspace strip. Once processed, you can download each image individually or click \"Download All as ZIP\" to get all files together."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -68,6 +165,20 @@
   </head>
   <body class="bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F1F5F9] antialiased selection:bg-[#2563EB]/20 selection:text-[#1D4ED8] dark:selection:bg-[#3B82F6]/30 dark:selection:text-[#BFDBFE]">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:760px;margin:40px auto;padding:0 20px;font-family:sans-serif;line-height:1.6;">
+        <h1>PixelFlows – Free Browser Image, PDF &amp; Resume Builder Suite</h1>
+        <p>Resize, crop, compress, and convert images, edit and sign PDF documents, and build ATS-friendly resumes privately inside your browser with zero server uploads.</p>
+        <ul>
+          <li><a href="#/resize">Image Resizer &amp; Bulk Resize</a></li>
+          <li><a href="#/crop">Crop Image</a></li>
+          <li><a href="#/compress">Image Compressor (Target KB)</a></li>
+          <li><a href="#/convert">JPG, PNG &amp; WebP Converter</a></li>
+          <li><a href="#/pdf-editor">PDF Editor, Merge, Split &amp; Sign</a></li>
+          <li><a href="#/resume-builder">ATS-Friendly Resume Builder</a></li>
+        </ul>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

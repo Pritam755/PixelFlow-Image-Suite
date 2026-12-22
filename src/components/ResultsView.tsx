@@ -34,7 +34,7 @@ export function ResultsView({
     if (results.length < 2 || isZipping) return;
     setIsZipping(true);
     try {
-      await downloadBatchAsZip(results, 'pixelflow-batch.zip');
+      await downloadBatchAsZip(results, 'pixelflows-batch.zip');
     } finally {
       setIsZipping(false);
     }

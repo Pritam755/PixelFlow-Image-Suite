@@ -42,7 +42,7 @@ export function PWAInstallButton({ variant = 'header' }: PWAInstallButtonProps) 
         type="button"
         onClick={handleClick}
         data-testid={variant === 'mobile-menu' ? 'pwa-install-mobile' : 'pwa-install-button'}
-        aria-label="Install PixelFlow as an app"
+        aria-label="Install PixelFlows as an app"
         className={buttonClasses}
       >
         <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -69,7 +69,7 @@ export function PWAInstallButton({ variant = 'header' }: PWAInstallButtonProps) 
                   id="pwa-guide-title"
                   className="text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]"
                 >
-                  {mode === 'ios-guide' ? 'Install on iPhone or iPad' : 'Install PixelFlow App'}
+                  {mode === 'ios-guide' ? 'Install on iPhone or iPad' : 'Install PixelFlows App'}
                 </h2>
               </div>
               <button
@@ -101,13 +101,13 @@ export function PWAInstallButton({ variant = 'header' }: PWAInstallButtonProps) 
                   </li>
                   <li>
                     Tap <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Add</strong> to launch
-                    PixelFlow like a native app with offline access.
+                    PixelFlows like a native app with offline access.
                   </li>
                 </ol>
               ) : (
                 <div className="space-y-3">
                   <p>
-                    Install PixelFlow directly onto your desktop or home screen for instant
+                    Install PixelFlows directly onto your desktop or home screen for instant
                     launching and offline editing:
                   </p>
                   <ul className="space-y-2.5 text-sm">
@@ -117,7 +117,7 @@ export function PWAInstallButton({ variant = 'header' }: PWAInstallButtonProps) 
                       </strong>{' '}
                       Click the install icon in the right side of the address bar, or open the{' '}
                       <MoreVertical className="w-3.5 h-3.5 inline -mt-0.5" aria-hidden="true" />{' '}
-                      menu and choose <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Install PixelFlow</strong>.
+                      menu and choose <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Install PixelFlows</strong>.
                     </li>
                     <li>
                       <strong className="text-[#0F172A] dark:text-[#F8FAFC]">

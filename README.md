@@ -1,8 +1,8 @@
-# PixelFlow
+# PixelFlows
 
 **Free, 100% browser-based Image, PDF & Resume Suite.**
 
-PixelFlow processes every image, PDF, and resume strictly inside your browser using local Web APIs—with zero server uploads, zero watermarks, and zero account sign-ups. Install it on desktop or mobile as a Progressive Web App (PWA) for offline access.
+PixelFlows processes every image, PDF, and resume strictly inside your browser using local Web APIs—with zero server uploads, zero watermarks, and zero account sign-ups. Install it on desktop or mobile as a Progressive Web App (PWA) for offline access.
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
@@ -17,7 +17,7 @@ PixelFlow processes every image, PDF, and resume strictly inside your browser us
 - **Compress:** Adjustable quality slider plus automated binary-search **Target File Size (KB)** optimization.
 - **Convert:** Lossless and lossy conversion between JPG, PNG, and WebP (preserving alpha transparency for PNG/WebP and filling transparent areas with solid white for JPG).
 - **Rotate, Flip & Color Picker:** 90° rotation, horizontal/vertical mirroring, and live pixel color inspection (`HEX`, `RGB`, `HSL`) with swatch history.
-- **Batch ZIP Export:** Download multi-image batches locally in one click as `pixelflow-batch.zip`.
+- **Batch ZIP Export:** Download multi-image batches locally in one click as `pixelflows-batch.zip`.
 
 ### PDF Suite
 - **PDF Editor:** Annotate PDF pages locally with text, highlights, shapes, drawings, and signatures.
@@ -100,6 +100,21 @@ npx tsx --test src/utils/*.test.ts
 ├── LICENSE              # MIT License
 └── README.md
 ```
+
+## Bing Webmaster Tools Setup
+
+PixelFlows includes `public/robots.txt`, `public/sitemap.xml`, `public/browserconfig.xml`, OpenGraph/Twitter preview cards (`public/og-image.png`), dynamic canonical tags, and Schema.org JSON-LD (`WebSite`, `WebApplication`, and `FAQPage`).
+
+1. Sign in at [Bing Webmaster Tools](https://www.bing.com/webmasters) and add your deployed site URL.
+2. Verify ownership using either method:
+   - **Meta tag:** Uncomment `<meta name="msvalidate.01" ... />` in `index.html` and paste your verification code.
+   - **XML file:** Place your downloaded `BingSiteAuth.xml` inside `public/` (it is already excluded from the service worker SPA fallback).
+3. If you attach a custom domain, replace the origin URL in `public/robots.txt` and `public/sitemap.xml`, then submit `https://yourdomain.com/sitemap.xml` inside Bing Webmaster Tools.
+4. *(Optional)* For instant recrawling via **IndexNow**, place your `<your-key>.txt` verification file inside `public/` — the service worker already bypasses `.txt` root key files.
+
+## Contact
+
+For support, bug reports, or feedback, reach out at [pritamramwork@gmail.com](mailto:pritamramwork@gmail.com).
 
 ## License
 

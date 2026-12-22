@@ -115,11 +115,11 @@ export function Navbar({
                   <rect x="7" y="7" width="6" height="6" rx="1" fill="white" />
                 </svg>
               </span>
-              <span className="text-lg font-bold tracking-tight">PixelFlow</span>
+              <span className="text-lg font-bold tracking-tight">PixelFlows</span>
             </button>
 
             {/* Desktop Category Dropdown Triggers & Direct Tool Links */}
-            <nav aria-label="PixelFlow tools" className="hidden lg:flex items-center h-full gap-0.5 xl:gap-1">
+            <nav aria-label="PixelFlows tools" className="hidden lg:flex items-center h-full gap-0.5 xl:gap-1">
               {NAV_MENUS.map((category) => {
                 const isOpen = openCategory === category.id;
                 const isActiveCategory = activePreset.category === category.id;

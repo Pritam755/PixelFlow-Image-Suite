@@ -75,7 +75,7 @@ export function Footer({ onSelectPreset, onSelectPage }: FooterProps) {
                   <rect x="7" y="7" width="6" height="6" rx="1" fill="white" />
                 </svg>
               </span>
-              <span className="text-base font-bold tracking-tight">PixelFlow</span>
+              <span className="text-base font-bold tracking-tight">PixelFlows</span>
             </div>
             <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
               Free, fast, browser-based image editing, PDF tools, and resume building powered locally in your browser.
@@ -184,7 +184,7 @@ export function Footer({ onSelectPreset, onSelectPage }: FooterProps) {
 
         {/* Quiet Copyright Strip */}
         <div className="mt-10 pt-6 border-t border-[#E2E8F0] dark:border-[#1E293B] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#64748B] dark:text-[#64748B]">
-          <p>© {new Date().getFullYear()} PixelFlow. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} PixelFlows. All rights reserved.</p>
           <p>100% Client-Side Browser Utility · Zero Account Sign-Ups</p>
         </div>
       </div>
