@@ -33,6 +33,10 @@ export function applyThemeToDocument(theme: ThemeMode): void {
     root.classList.remove('dark');
     root.style.colorScheme = 'light';
   }
+  const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (themeColorMeta) {
+    themeColorMeta.setAttribute('content', theme === 'dark' ? '#0B1120' : '#F8FAFC');
+  }
   try {
     window.localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {

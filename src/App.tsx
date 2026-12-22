@@ -10,9 +10,11 @@ import { Footer } from './components/Footer';
 import { InfoPages } from './components/InfoPages';
 import { LandingView } from './components/LandingView';
 import { Navbar } from './components/Navbar';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { PdfWorkspace } from './components/PdfWorkspace';
 import { PreviewCanvas } from './components/PreviewCanvas';
 import { ResultsView } from './components/ResultsView';
+import { ResumeBuilderWorkspace } from './components/ResumeBuilderWorkspace';
 import {
   SOCIAL_PRESETS,
   type CropAspectPreset,
@@ -878,6 +880,7 @@ export default function App() {
     setUploadError(null);
   }
 
+  const isResumeWorkspaceActive = activePreset.workspaceKind === 'resume';
   const isPdfWorkspaceActive = activePreset.workspaceKind === 'pdf';
   const activePdfMode: PdfToolMode | undefined = isPdfWorkspaceActive
     ? activePreset.pdfMode ?? 'pdf-editor'
@@ -887,6 +890,8 @@ export default function App() {
 
   const viewState = activeInfoPage
     ? 'info'
+    : isResumeWorkspaceActive
+    ? 'resume-builder'
     : isPdfWorkspaceActive
     ? hasPdfWorkspaceFiles
       ? 'pdf-editor'
@@ -899,9 +904,11 @@ export default function App() {
 
   return (
     <div
-      className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F1F5F9] transition-colors duration-200"
+      className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F1F5F9] transition-colors duration-200 print:bg-white print:text-black"
       data-app-state={viewState}
-      data-active-tool={isPdfWorkspaceActive ? activePdfMode : activeTool}
+      data-active-tool={
+        isResumeWorkspaceActive ? 'resume-builder' : isPdfWorkspaceActive ? activePdfMode : activeTool
+      }
       data-theme={theme}
     >
       {/* Hidden Global Multi-File Image Input */}
@@ -984,6 +991,8 @@ export default function App() {
             uploadError={isLoadingPdf ? 'Opening PDF in browser…' : uploadError}
           />
         )}
+
+        {viewState === 'resume-builder' && <ResumeBuilderWorkspace />}
 
         {viewState === 'pdf-editor' && activePdfMode && (
           <PdfWorkspace
@@ -1104,6 +1113,7 @@ export default function App() {
         onSelectPreset={handleSelectPreset}
         onSelectPage={handleSelectInfoPage}
       />
+      <OfflineIndicator />
     </div>
   );
 }

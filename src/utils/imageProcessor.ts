@@ -384,7 +384,7 @@ export function downloadBlob(blob: Blob, filename: string): void {
 
 export async function downloadBatchAsZip(
   results: ProcessedImageResult[],
-  zipFilename = 'imageresizer-batch.zip'
+  zipFilename = 'pixelflow-batch.zip'
 ): Promise<void> {
   const zip = new JSZip();
   const usedNames = new Map<string, number>();

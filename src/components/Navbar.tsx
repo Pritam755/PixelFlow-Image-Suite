@@ -6,6 +6,7 @@ import {
   type NavToolPreset,
 } from '../utils/navPresets';
 import type { ThemeMode } from '../utils/theme';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface NavbarProps {
   activePreset: NavToolPreset;
@@ -83,13 +84,13 @@ export function Navbar({
 
   return (
     <>
-      <header className="sticky top-0 z-40 h-16 bg-white dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#1E293B] transition-colors duration-200">
+      <header className="sticky top-0 z-40 h-16 bg-white dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#1E293B] transition-colors duration-200 print:hidden">
         <div
           ref={navRef}
-          className="max-w-[1440px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4"
+          className="max-w-[1440px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3"
         >
-          {/* Left: Brand + 5 Dropdown Categories */}
-          <div className="flex items-center gap-3 lg:gap-7 h-full shrink-0">
+          {/* Left: Brand + Navigation Categories */}
+          <div className="flex items-center gap-4 xl:gap-7 h-full min-w-0">
             <button
               type="button"
               onClick={() => {
@@ -114,20 +115,46 @@ export function Navbar({
                   <rect x="7" y="7" width="6" height="6" rx="1" fill="white" />
                 </svg>
               </span>
-              <span className="text-lg font-bold tracking-tight">ImageResizer</span>
+              <span className="text-lg font-bold tracking-tight">PixelFlow</span>
             </button>
 
-            {/* Desktop Category Dropdown Triggers */}
-            <nav aria-label="Image tools" className="hidden md:flex items-end h-full gap-0.5 pt-2">
+            {/* Desktop Category Dropdown Triggers & Direct Tool Links */}
+            <nav aria-label="PixelFlow tools" className="hidden lg:flex items-center h-full gap-0.5 xl:gap-1">
               {NAV_MENUS.map((category) => {
                 const isOpen = openCategory === category.id;
                 const isActiveCategory = activePreset.category === category.id;
                 const isTwoCol = category.layout === 'two-column';
 
+                if (category.directPreset) {
+                  const targetPreset = category.directPreset;
+                  return (
+                    <div key={category.id} className="relative h-full flex items-center">
+                      <button
+                        type="button"
+                        data-testid={`nav-link-${category.id}`}
+                        onClick={() => handleSelectItem(targetPreset)}
+                        className={`h-9 px-2.5 xl:px-3 inline-flex items-center text-sm font-semibold whitespace-nowrap shrink-0 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+                          isActiveCategory
+                            ? 'text-[#2563EB] dark:text-[#60A5FA] bg-[#EFF6FF]/70 dark:bg-[#1E3A8A]/25'
+                            : 'text-[#475569] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/60'
+                        }`}
+                      >
+                        {category.label}
+                      </button>
+                      {isActiveCategory && (
+                        <span
+                          className="absolute bottom-0 left-2.5 right-2.5 h-[2.5px] bg-[#2563EB] dark:bg-[#3B82F6] rounded-t-full"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </div>
+                  );
+                }
+
                 return (
                   <div
                     key={category.id}
-                    className="relative h-full flex items-stretch"
+                    className="relative h-full flex items-center"
                     onMouseEnter={() => {
                       cancelScheduledClose();
                       if (openCategory !== category.id) {
@@ -151,9 +178,9 @@ export function Navbar({
                       }}
                       aria-expanded={isOpen}
                       aria-haspopup="menu"
-                      className={`relative px-2.5 lg:px-3.5 pb-1.5 flex items-center gap-1 lg:gap-1.5 text-sm font-semibold whitespace-nowrap shrink-0 rounded-t-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2563EB] ${
+                      className={`h-9 px-2.5 xl:px-3 inline-flex items-center gap-1 text-sm font-semibold whitespace-nowrap shrink-0 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
                         isOpen
-                          ? 'bg-[#F1F5F9] dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border-t border-x border-[#E2E8F0] dark:border-[#334155]'
+                          ? 'bg-[#F1F5F9] dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC]'
                           : isActiveCategory
                           ? 'text-[#2563EB] dark:text-[#60A5FA] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/60'
                           : 'text-[#475569] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/60'
@@ -167,13 +194,13 @@ export function Navbar({
                             : 'text-[#64748B] dark:text-[#94A3B8]'
                         }`}
                       />
-                      {isActiveCategory && !isOpen && (
-                        <span
-                          className="absolute bottom-0 left-2.5 right-2.5 h-[2.5px] bg-[#2563EB] dark:bg-[#3B82F6] rounded-t-full"
-                          aria-hidden="true"
-                        />
-                      )}
                     </button>
+                    {isActiveCategory && !isOpen && (
+                      <span
+                        className="absolute bottom-0 left-2.5 right-2.5 h-[2.5px] bg-[#2563EB] dark:bg-[#3B82F6] rounded-t-full"
+                        aria-hidden="true"
+                      />
+                    )}
 
                     {/* Attached Dropdown Panel */}
                     {isOpen && (
@@ -232,11 +259,13 @@ export function Navbar({
             </nav>
           </div>
 
-          {/* Right: Browser Privacy Badge, Theme Toggle & Mobile Drawer Trigger */}
+          {/* Right: Browser Privacy Badge, Install App, Theme Toggle & Mobile Drawer Trigger */}
           <div className="flex items-center gap-2 shrink-0">
-            <div className="hidden xl:inline-flex items-center px-3 py-1 rounded-full bg-[#DCFCE7] dark:bg-[#052E16] text-[#166534] dark:text-[#86EFAC] border border-transparent dark:border-[#166534]/50 text-xs font-semibold whitespace-nowrap shrink-0">
+            <div className="hidden 2xl:inline-flex items-center px-3 py-1 rounded-full bg-[#DCFCE7] dark:bg-[#052E16] text-[#166534] dark:text-[#86EFAC] border border-transparent dark:border-[#166534]/50 text-xs font-semibold whitespace-nowrap shrink-0">
               100% Browser-Based • Private
             </div>
+
+            <PWAInstallButton variant="header" />
 
             <button
               type="button"
@@ -258,21 +287,42 @@ export function Navbar({
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
-              className="md:hidden w-10 h-10 flex items-center justify-center rounded-lg text-[#475569] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-white hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors"
+              className="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg border border-[#E2E8F0] dark:border-[#243247] bg-[#F8FAFC] dark:bg-[#1E293B] text-[#475569] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-white transition-colors shrink-0"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Collapsible Category Menu */}
+        {/* Tablet & Mobile Collapsible Category Menu */}
         {mobileMenuOpen && (
           <nav
-            aria-label="Mobile image tools"
-            className="md:hidden bg-white dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#1E293B] px-4 py-3 shadow-lg max-h-[calc(100vh-64px)] overflow-y-auto"
+            aria-label="Mobile navigation tools"
+            className="lg:hidden bg-white dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#1E293B] px-4 py-3 shadow-lg max-h-[calc(100vh-64px)] overflow-y-auto"
           >
             <div className="divide-y divide-[#F1F5F9] dark:divide-[#1E293B]">
               {NAV_MENUS.map((category) => {
+                if (category.directPreset) {
+                  const targetPreset = category.directPreset;
+                  const isCurrent = activePreset.id === targetPreset.id;
+                  return (
+                    <div key={category.id} className="py-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleSelectItem(targetPreset)}
+                        className={`w-full py-2 px-2 flex items-center justify-between text-sm font-bold rounded-lg transition-colors ${
+                          isCurrent
+                            ? 'bg-[#EFF6FF] dark:bg-[#1E3A8A]/40 text-[#2563EB] dark:text-[#60A5FA]'
+                            : 'text-[#0F172A] dark:text-[#F8FAFC] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]'
+                        }`}
+                      >
+                        <span>{targetPreset.label}</span>
+                        <ChevronRight className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8]" />
+                      </button>
+                    </div>
+                  );
+                }
+
                 const expanded = mobileExpandedCategory === category.id;
                 return (
                   <div key={category.id} className="py-1.5">
@@ -328,8 +378,9 @@ export function Navbar({
               })}
             </div>
 
-            <div className="mt-3 pt-3 border-t border-[#E2E8F0] dark:border-[#1E293B]">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#DCFCE7] dark:bg-[#052E16] text-[#166534] dark:text-[#86EFAC] text-xs font-semibold">
+            <div className="mt-3 pt-3 border-t border-[#E2E8F0] dark:border-[#1E293B] flex flex-col gap-2.5">
+              <PWAInstallButton variant="mobile-menu" />
+              <span className="inline-flex items-center self-start px-3 py-1 rounded-full bg-[#DCFCE7] dark:bg-[#052E16] text-[#166534] dark:text-[#86EFAC] text-xs font-semibold">
                 100% Browser-Based • Private
               </span>
             </div>
@@ -342,7 +393,7 @@ export function Navbar({
         <div
           aria-label="Breadcrumb"
           data-testid="tool-breadcrumb"
-          className="bg-[#F8FAFC] dark:bg-[#0B1120] border-b border-[#E2E8F0]/70 dark:border-[#1E293B]"
+          className="bg-[#F8FAFC] dark:bg-[#0B1120] border-b border-[#E2E8F0]/70 dark:border-[#1E293B] print:hidden"
         >
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-1.5 text-xs text-[#64748B] dark:text-[#94A3B8]">
             <button

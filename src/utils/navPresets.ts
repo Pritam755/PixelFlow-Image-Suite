@@ -1,14 +1,21 @@
 import type { ExportFormat, ToolMode } from '../types/editor';
 import type { PdfToolMode } from '../types/pdf';
 
-export type NavCategoryId = 'resize' | 'crop' | 'compress' | 'convert' | 'pdf' | 'more';
+export type NavCategoryId =
+  | 'resize'
+  | 'crop'
+  | 'compress'
+  | 'convert'
+  | 'pdf'
+  | 'resume'
+  | 'more';
 
 export interface NavToolPreset {
   id: string;
   label: string;
   category: NavCategoryId;
   toolMode: ToolMode;
-  workspaceKind?: 'image' | 'pdf';
+  workspaceKind?: 'image' | 'pdf' | 'resume';
   pdfMode?: PdfToolMode;
   heading: string;
   subtitle: string;
@@ -29,6 +36,7 @@ export interface NavMenuCategory {
   label: string;
   layout: 'single' | 'two-column';
   columns: NavMenuColumn[];
+  directPreset?: NavToolPreset;
 }
 
 export const NAV_MENUS: NavMenuCategory[] = [
@@ -421,6 +429,37 @@ export const NAV_MENUS: NavMenuCategory[] = [
             heading: 'Convert images to a multi-page PDF.',
             subtitle:
               'Turn JPG, PNG, and WebP photos into a neatly formatted PDF with custom paper size, orientation, and margins.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'resume',
+    label: 'Resume',
+    layout: 'single',
+    directPreset: {
+      id: 'resume-builder',
+      label: 'Resume Builder',
+      category: 'resume',
+      toolMode: 'resize',
+      workspaceKind: 'resume',
+      heading: 'Build an ATS-friendly resume in minutes.',
+      subtitle:
+        'Create, preview, and export crisp vector PDF resumes directly in your browser — auto-saved locally with zero sign-ups.',
+    },
+    columns: [
+      {
+        items: [
+          {
+            id: 'resume-builder',
+            label: 'Resume Builder',
+            category: 'resume',
+            toolMode: 'resize',
+            workspaceKind: 'resume',
+            heading: 'Build an ATS-friendly resume in minutes.',
+            subtitle:
+              'Create, preview, and export crisp vector PDF resumes directly in your browser — auto-saved locally with zero sign-ups.',
           },
         ],
       },

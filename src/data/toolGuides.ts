@@ -41,7 +41,7 @@ export const TOOL_GUIDES: Record<ToolMode, ToolGuideContent> = {
       {
         heading: 'DPI vs. Pixels: Screen vs. Print Sizing',
         paragraphs: [
-          'Digital screens only care about total pixel dimensions (for example, 1280 × 720 px). Physical units like inches, centimeters, and millimeters rely on Dots Per Inch (DPI) to translate physical measurements into pixels. ImageResizer calculates physical print units using the web-standard 96 DPI scale (1 inch = 96 px, 1 cm ≈ 37.8 px).',
+          'Digital screens only care about total pixel dimensions (for example, 1280 × 720 px). Physical units like inches, centimeters, and millimeters rely on Dots Per Inch (DPI) to translate physical measurements into pixels. PixelFlow calculates physical print units using the web-standard 96 DPI scale (1 inch = 96 px, 1 cm ≈ 37.8 px).',
         ],
         bullets: [
           'For websites, email headers, and presentations, always specify exact pixels (px) or a scale percentage.',
@@ -66,7 +66,7 @@ export const TOOL_GUIDES: Record<ToolMode, ToolGuideContent> = {
     eyebrow: 'Image Cropping Guide',
     title: 'Framing, Standard Aspect Ratios, and Lossless Browser Cropping',
     intro:
-      'Cropping removes distracting borders and guides the viewer’s eye directly toward your subject. Because ImageResizer extracts the selected rectangle directly from the decoded source pixels inside your browser, there are zero round-trip uploads or intermediate re-compression artifacts.',
+      'Cropping removes distracting borders and guides the viewer’s eye directly toward your subject. Because PixelFlow extracts the selected rectangle directly from the decoded source pixels inside your browser, there are zero round-trip uploads or intermediate re-compression artifacts.',
     sections: [
       {
         heading: 'Composition and the Rule of Thirds',
@@ -132,7 +132,7 @@ export const TOOL_GUIDES: Record<ToolMode, ToolGuideContent> = {
     eyebrow: 'Format Conversion Guide',
     title: 'Comparing JPG, PNG, and WebP for Web and Everyday Sharing',
     intro:
-      'Picking the right file format impacts both visual clarity and page speed. ImageResizer converts between JPG, PNG, and WebP locally in milliseconds—preserving alpha transparency where supported and cleanly filling transparent regions with solid white (#FFFFFF) when exporting to JPG.',
+      'Picking the right file format impacts both visual clarity and page speed. PixelFlow converts between JPG, PNG, and WebP locally in milliseconds—preserving alpha transparency where supported and cleanly filling transparent regions with solid white (#FFFFFF) when exporting to JPG.',
     sections: [
       {
         heading: 'When to Convert Between Formats',
@@ -162,7 +162,7 @@ export const TOOL_GUIDES: Record<ToolMode, ToolGuideContent> = {
     eyebrow: 'Batch Processing Guide',
     title: 'How to Bulk Resize Dozens of Photos and Export a Single .ZIP',
     intro:
-      'Preparing an entire product catalog, event gallery, or blog post folder one photo at a time wastes hours. ImageResizer’s local batch engine processes multiple files sequentially in browser memory and packages them into a single clean ZIP archive.',
+      'Preparing an entire product catalog, event gallery, or blog post folder one photo at a time wastes hours. PixelFlow’s local batch engine processes multiple files sequentially in browser memory and packages them into a single clean ZIP archive.',
     sections: [
       {
         heading: 'Step-by-Step Batch Workflow',
@@ -173,7 +173,7 @@ export const TOOL_GUIDES: Record<ToolMode, ToolGuideContent> = {
           'Step 1 — Select or Drop Your Folder Contents: Click “Select Images” and highlight multiple files at once, or drag an entire selection straight into the dropzone. Use “+ Add More Images” in the top strip anytime to append more files.',
           'Step 2 — Choose Proportional Scaling: Select “By Percentage” (such as 50%) to scale every photo uniformly, or enter a target Width with Aspect Ratio Lock enabled so secondary images with different orientations keep their own natural aspect ratios automatically.',
           'Step 3 — Set Unified Format & Quality: Pick WebP or JPG at 80–85% quality (or enter a Target File Size in KB) so every image in the batch follows identical web-ready export standards.',
-          'Step 4 — Process & Download All as ZIP: Click “Process N Images” to render all files locally. On the results screen, inspect individual size savings and click “Download All as ZIP” to save a neatly deduplicated imageresizer-batch.zip archive.',
+          'Step 4 — Process & Download All as ZIP: Click “Process N Images” to render all files locally. On the results screen, inspect individual size savings and click “Download All as ZIP” to save a neatly deduplicated pixelflow-batch.zip archive.',
         ],
       },
     ],

@@ -33,6 +33,7 @@ const PRESET_TO_SLUG: Record<string, string> = {
   'sign-pdf': 'sign-pdf',
   'pdf-to-image': 'pdf-to-image',
   'image-to-pdf': 'image-to-pdf',
+  'resume-builder': 'resume-builder',
 };
 
 const SLUG_TO_PRESET: Record<string, string> = {
@@ -65,6 +66,9 @@ const SLUG_TO_PRESET: Record<string, string> = {
   'pdf-to-png': 'pdf-to-image',
   'image-to-pdf': 'image-to-pdf',
   'jpg-to-pdf': 'image-to-pdf',
+  resume: 'resume-builder',
+  'resume-builder': 'resume-builder',
+  cv: 'resume-builder',
 };
 
 for (const preset of ALL_NAV_PRESETS) {
@@ -182,28 +186,33 @@ const TOOL_SEO_METADATA: Record<string, PageMetadata> = {
     description:
       'Combine JPG, PNG, and WebP images into a clean A4, US Letter, or fit-to-image PDF document locally inside your browser.',
   },
+  'resume-builder': {
+    title: 'Free Resume Builder - Create ATS-Friendly PDF Resumes | PixelFlow',
+    description:
+      'Build clean, modern, ATS-friendly resumes directly inside your browser. Choose templates, customize colors, auto-save drafts locally, and download crisp vector PDFs.',
+  },
 };
 
 const PAGE_SEO_METADATA: Record<InfoPageId, PageMetadata> = {
   about: {
-    title: 'About Us - ImageResizer Browser Image Utility',
+    title: 'About Us - PixelFlow Browser Utility Suite',
     description:
-      'Learn about ImageResizer’s mission to deliver fast, private, free image editing tools powered 100% by local HTML5 Canvas processing.',
+      'Learn about PixelFlow’s mission to deliver fast, private, free image editing, PDF tools, and resume building powered 100% locally in your browser.',
   },
   privacy: {
-    title: 'Privacy Policy - ImageResizer Local Browser Processing',
+    title: 'Privacy Policy - PixelFlow Local Browser Processing',
     description:
-      'Read how ImageResizer keeps your photos 100% private in local browser memory, plus transparent disclosures on analytics, storage, and ad cookies.',
+      'Read how PixelFlow keeps your files 100% private in local browser memory, plus transparent disclosures on analytics, storage, and ad cookies.',
   },
   terms: {
-    title: 'Terms of Service - ImageResizer',
+    title: 'Terms of Service - PixelFlow',
     description:
-      'Review ImageResizer’s acceptable use terms, user intellectual property ownership rights, warranty disclaimers, and limitation of liability.',
+      'Review PixelFlow’s acceptable use terms, user intellectual property ownership rights, warranty disclaimers, and limitation of liability.',
   },
   contact: {
-    title: 'Contact Support - ImageResizer',
+    title: 'Contact Support - PixelFlow',
     description:
-      'Get in touch with the ImageResizer team for support, bug reports, or feature feedback. Direct email support and fast response times.',
+      'Get in touch with the PixelFlow team for support, bug reports, or feature feedback. Direct email support and fast response times.',
   },
 };
 
@@ -217,7 +226,7 @@ export function getMetadataForRoute(route: AppRoute): PageMetadata {
 
   const preset: NavToolPreset = getNavPresetById(route.presetId);
   return {
-    title: `${preset.label} Online Free - ImageResizer`,
+    title: `${preset.label} Online Free - PixelFlow`,
     description: preset.subtitle,
   };
 }

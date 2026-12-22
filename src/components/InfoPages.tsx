@@ -7,7 +7,7 @@ interface InfoPagesProps {
   onBackHome: () => void;
 }
 
-const SUPPORT_EMAIL = 'support@imageresizer.app';
+const SUPPORT_EMAIL = 'support@pixelflow.app';
 
 export function InfoPages({ pageId, onBackHome }: InfoPagesProps) {
   return (
@@ -26,7 +26,7 @@ export function InfoPages({ pageId, onBackHome }: InfoPagesProps) {
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] dark:text-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-md py-1"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Back to Image Resizer</span>
+            <span>Back to PixelFlow</span>
           </a>
         </div>
 
@@ -46,7 +46,7 @@ function AboutContent() {
     <div className="space-y-6 text-[#334155] dark:text-[#CBD5E1] leading-relaxed">
       <header className="border-b border-[#E2E8F0] dark:border-[#1E293B] pb-6">
         <p className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] tracking-wide mb-2">
-          About ImageResizer
+          About PixelFlow
         </p>
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
           Fast, Private Image Tools Built Directly for Your Browser
@@ -59,7 +59,7 @@ function AboutContent() {
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">Our Mission</h2>
         <p>
-          Preparing images for websites, online applications, e-commerce catalogs, and social media should never require installing bloated desktop software or trusting unknown remote servers with your personal photos. ImageResizer gives photographers, developers, students, and small business owners a dependable workspace that opens immediately and finishes in milliseconds.
+          Preparing images for websites, online applications, e-commerce catalogs, and social media should never require installing bloated desktop software or trusting unknown remote servers with your personal photos. PixelFlow gives photographers, developers, students, and small business owners a dependable workspace that opens immediately and finishes in milliseconds.
         </p>
         <ul className="space-y-2 pl-5 list-disc marker:text-[#2563EB] dark:marker:text-[#60A5FA]">
           <li>
@@ -79,7 +79,7 @@ function AboutContent() {
           How Client-Side HTML5 Canvas Processing Works
         </h2>
         <p>
-          When you drop or select images in ImageResizer, your web browser acts as a self-contained image processing engine using modern standard Web APIs:
+          When you drop or select images in PixelFlow, your web browser acts as a self-contained image processing engine using modern standard Web APIs:
         </p>
         <div className="space-y-4 pt-1">
           <div>
@@ -152,7 +152,7 @@ function PrivacyContent() {
           1. 100% Local Image Processing (Zero Server Uploads)
         </h2>
         <p>
-          Your privacy is foundational to how ImageResizer is engineered. Every image you select, drag, drop, or paste into this application is processed strictly inside your web browser’s local memory using HTML5 Canvas APIs.
+          Your privacy is foundational to how PixelFlow is engineered. Every image you select, drag, drop, or paste into this application is processed strictly inside your web browser’s local memory using HTML5 Canvas APIs.
         </p>
         <ul className="space-y-2 pl-5 list-disc marker:text-[#2563EB] dark:marker:text-[#60A5FA]">
           <li>
@@ -184,7 +184,7 @@ function PrivacyContent() {
           3. Third-Party Advertising &amp; Google AdSense / DoubleClick Cookies
         </h2>
         <p>
-          To keep ImageResizer completely free to use with no paywalls or subscriptions, this website may display advertisements served by third-party advertising networks, including Google AdSense.
+          To keep PixelFlow completely free to use with no paywalls or subscriptions, this website may display advertisements served by third-party advertising networks, including Google AdSense.
         </p>
         <ul className="space-y-2 pl-5 list-disc marker:text-[#2563EB] dark:marker:text-[#60A5FA]">
           <li>
@@ -222,7 +222,7 @@ function PrivacyContent() {
           4. Contact Regarding Privacy
         </h2>
         <p>
-          If you have any questions about this Privacy Policy or how your browser handles files in ImageResizer, please reach out directly to{' '}
+          If you have any questions about this Privacy Policy or how your browser handles files in PixelFlow, please reach out directly to{' '}
           <a
             href={`mailto:${SUPPORT_EMAIL}`}
             className="text-[#2563EB] dark:text-[#60A5FA] font-semibold hover:underline"
@@ -254,7 +254,7 @@ function TermsContent() {
       <section className="space-y-3">
         <h2 className="text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">1. Acceptance &amp; Acceptable Use</h2>
         <p>
-          By accessing and using ImageResizer, you agree to use the web utility responsibly and in compliance with all applicable local, national, and international laws. Because all image editing runs directly on your own device, you are solely responsible for the files you choose to process and distribute.
+          By accessing and using PixelFlow, you agree to use the web utility responsibly and in compliance with all applicable local, national, and international laws. Because all image editing runs directly on your own device, you are solely responsible for the files you choose to process and distribute.
         </p>
         <ul className="space-y-2 pl-5 list-disc marker:text-[#2563EB] dark:marker:text-[#60A5FA]">
           <li>Do not attempt to disrupt, reverse-engineer, scrape, or abuse site infrastructure or embedded advertising integrations.</li>
@@ -267,24 +267,24 @@ function TermsContent() {
           2. Intellectual Property &amp; Full User Ownership
         </h2>
         <p>
-          <strong className="text-[#0F172A] dark:text-[#F8FAFC]">You retain 100% ownership and copyright</strong> over all original and edited images you process using ImageResizer. We claim zero rights, licenses, or commercial interest in any artwork, photographs, logos, or screenshots you open or export.
+          <strong className="text-[#0F172A] dark:text-[#F8FAFC]">You retain 100% ownership and copyright</strong> over all original and edited images you process using PixelFlow. We claim zero rights, licenses, or commercial interest in any artwork, photographs, logos, or screenshots you open or export.
         </p>
         <p>
-          The ImageResizer interface design, source code, brand mark, and written documentation remain the intellectual property of ImageResizer and may not be redistributed as a competing mirror without permission.
+          The PixelFlow interface design, source code, brand mark, and written documentation remain the intellectual property of PixelFlow and may not be redistributed as a competing mirror without permission.
         </p>
       </section>
 
       <section className="space-y-3 pt-2 border-t border-[#E2E8F0] dark:border-[#1E293B]">
         <h2 className="text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">3. Disclaimer of Warranties</h2>
         <p>
-          ImageResizer is provided on an &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; basis without warranties of any kind, whether express or implied, including implied warranties of merchantability, fitness for a particular purpose, or non-infringement. Always keep backup copies of irreplaceable original files before editing or overwriting local files on your device.
+          PixelFlow is provided on an &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; basis without warranties of any kind, whether express or implied, including implied warranties of merchantability, fitness for a particular purpose, or non-infringement. Always keep backup copies of irreplaceable original files before editing or overwriting local files on your device.
         </p>
       </section>
 
       <section className="space-y-3 pt-2 border-t border-[#E2E8F0] dark:border-[#1E293B]">
         <h2 className="text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">4. Limitation of Liability</h2>
         <p>
-          To the maximum extent permitted by applicable law, ImageResizer and its maintainers shall not be liable for any indirect, incidental, special, consequential, or punitive damages—including loss of data, lost profits, or browser crashes—arising from your use of or inability to use this web application.
+          To the maximum extent permitted by applicable law, PixelFlow and its maintainers shall not be liable for any indirect, incidental, special, consequential, or punitive damages—including loss of data, lost profits, or browser crashes—arising from your use of or inability to use this web application.
         </p>
       </section>
 
@@ -418,10 +418,10 @@ function ContactContent() {
             </div>
             <p className="text-sm text-[#166534] dark:text-[#BBF7D0]">
               Thank you, <span className="font-semibold">{name}</span>. Your{' '}
-              <span className="font-semibold">{topic.toLowerCase()}</span> has been validated locally. Because ImageResizer runs 100% client-side without external servers, you can also send urgent inquiries directly to{' '}
+              <span className="font-semibold">{topic.toLowerCase()}</span> has been validated locally. Because PixelFlow runs 100% client-side without external servers, you can also send urgent inquiries directly to{' '}
               <a
                 href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
-                  `[ImageResizer] ${topic} from ${name}`
+                  `[PixelFlow] ${topic} from ${name}`
                 )}&body=${encodeURIComponent(message)}`}
                 className="font-bold underline"
               >
