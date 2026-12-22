@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="robots" content="index, follow" />
     <meta name="bingbot" content="index, follow" />
     <meta name="author" content="PixelFlows" />
     <meta name="application-name" content="PixelFlows" />
@@ -51,7 +51,7 @@
       property="og:description"
       content="Resize, crop, compress, and convert images, edit PDFs, and build ATS-friendly resumes privately in your browser with PixelFlows. Free, no uploads."
     />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image" content="https://pixelflows.xyz/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="PixelFlows - Free Browser-Based Image, PDF, and Resume Builder Suite" />
@@ -61,23 +61,8 @@
       name="twitter:description"
       content="Resize, crop, compress, and convert images, edit PDFs, and build ATS-friendly resumes privately in your browser with PixelFlows. Free, no uploads."
     />
-    <meta name="twitter:image" content="/og-image.png" />
+    <meta name="twitter:image" content="https://pixelflows.xyz/og-image.png" />
     <meta name="twitter:image:alt" content="PixelFlows - Free Browser-Based Image, PDF, and Resume Builder Suite" />
-    <script>
-      (function () {
-        try {
-          var pageUrl = window.location.origin + window.location.pathname;
-          var canonical = document.getElementById('canonical-link');
-          if (canonical) canonical.setAttribute('href', pageUrl);
-          var ogUrl = document.querySelector('meta[property="og:url"]');
-          if (ogUrl) ogUrl.setAttribute('content', pageUrl);
-          var ogImg = document.querySelector('meta[property="og:image"]');
-          if (ogImg) ogImg.setAttribute('content', window.location.origin + '/og-image.png');
-          var twImg = document.querySelector('meta[name="twitter:image"]');
-          if (twImg) twImg.setAttribute('content', window.location.origin + '/og-image.png');
-        } catch (e) {}
-      })();
-    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -170,12 +155,16 @@
         <h1>PixelFlows – Free Browser Image, PDF &amp; Resume Builder Suite</h1>
         <p>Resize, crop, compress, and convert images, edit and sign PDF documents, and build ATS-friendly resumes privately inside your browser with zero server uploads.</p>
         <ul>
-          <li><a href="#/resize">Image Resizer &amp; Bulk Resize</a></li>
-          <li><a href="#/crop">Crop Image</a></li>
-          <li><a href="#/compress">Image Compressor (Target KB)</a></li>
-          <li><a href="#/convert">JPG, PNG &amp; WebP Converter</a></li>
-          <li><a href="#/pdf-editor">PDF Editor, Merge, Split &amp; Sign</a></li>
-          <li><a href="#/resume-builder">ATS-Friendly Resume Builder</a></li>
+          <li><a href="/">Image Resizer &amp; Bulk Resize</a></li>
+          <li><a href="/crop">Crop Image</a></li>
+          <li><a href="/compress">Image Compressor (Target KB)</a></li>
+          <li><a href="/convert">JPG, PNG &amp; WebP Converter</a></li>
+          <li><a href="/pdf-editor">PDF Editor, Merge, Split &amp; Sign</a></li>
+          <li><a href="/resume-builder">ATS-Friendly Resume Builder</a></li>
+          <li><a href="/about">About PixelFlows</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="/contact">Contact Support</a></li>
         </ul>
       </main>
     </noscript>

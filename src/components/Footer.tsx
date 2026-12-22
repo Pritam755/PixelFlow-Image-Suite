@@ -1,7 +1,8 @@
+import { Link } from 'react-router-dom';
 import { getNavPresetById, type NavToolPreset } from '../utils/navPresets';
 import {
-  buildHashForPage,
-  buildHashForPreset,
+  buildPathForPage,
+  buildPathForPreset,
   type InfoPageId,
 } from '../utils/routing';
 
@@ -59,14 +60,18 @@ export function Footer({ onSelectPreset, onSelectPage }: FooterProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-8">
           {/* Brand Summary Column */}
           <div className="space-y-3 sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-2.5 text-[#0F172A] dark:text-[#F8FAFC]">
+            <Link
+              to="/"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="inline-flex items-center gap-2.5 text-[#0F172A] dark:text-[#F8FAFC] hover:opacity-90 transition-opacity"
+            >
               <img
                 src="/assets/aistudio/Girl_with_a_Pearl_Earring_Portrait_23e9bb4d.png"
                 alt="PixelFlows logo"
                 className="w-8 h-8 rounded-lg object-contain shrink-0"
               />
               <span className="text-base font-bold tracking-tight">PixelFlows</span>
-            </div>
+            </Link>
             <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
               Free, fast, browser-based image editing, PDF tools, and resume building powered locally in your browser.
             </p>
@@ -83,17 +88,16 @@ export function Footer({ onSelectPreset, onSelectPage }: FooterProps) {
             <ul className="space-y-2.5">
               {TOOL_LINKS.map((item) => (
                 <li key={item.presetId}>
-                  <a
-                    href={buildHashForPreset(item.presetId)}
-                    onClick={(e) => {
-                      e.preventDefault();
+                  <Link
+                    to={buildPathForPreset(item.presetId)}
+                    onClick={() => {
                       onSelectPreset(getNavPresetById(item.presetId));
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
                     className="text-sm text-[#475569] dark:text-[#94A3B8] hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -107,17 +111,16 @@ export function Footer({ onSelectPreset, onSelectPage }: FooterProps) {
             <ul className="space-y-2.5">
               {PDF_LINKS.map((item) => (
                 <li key={item.presetId}>
-                  <a
-                    href={buildHashForPreset(item.presetId)}
-                    onClick={(e) => {
-                      e.preventDefault();
+                  <Link
+                    to={buildPathForPreset(item.presetId)}
+                    onClick={() => {
                       onSelectPreset(getNavPresetById(item.presetId));
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
                     className="text-sm text-[#475569] dark:text-[#94A3B8] hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -131,17 +134,16 @@ export function Footer({ onSelectPreset, onSelectPage }: FooterProps) {
             <ul className="space-y-2.5">
               {PRESET_LINKS.map((item) => (
                 <li key={item.presetId}>
-                  <a
-                    href={buildHashForPreset(item.presetId)}
-                    onClick={(e) => {
-                      e.preventDefault();
+                  <Link
+                    to={buildPathForPreset(item.presetId)}
+                    onClick={() => {
                       onSelectPreset(getNavPresetById(item.presetId));
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
                     className="text-sm text-[#475569] dark:text-[#94A3B8] hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -155,17 +157,16 @@ export function Footer({ onSelectPreset, onSelectPage }: FooterProps) {
             <ul className="space-y-2.5">
               {LEGAL_LINKS.map((item) => (
                 <li key={item.pageId}>
-                  <a
-                    href={buildHashForPage(item.pageId)}
-                    onClick={(e) => {
-                      e.preventDefault();
+                  <Link
+                    to={buildPathForPage(item.pageId)}
+                    onClick={() => {
                       onSelectPage(item.pageId);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
                     className="text-sm text-[#475569] dark:text-[#94A3B8] hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

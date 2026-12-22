@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ChevronDown, ChevronRight, Menu, Moon, Sun, X } from 'lucide-react';
 import {
   NAV_MENUS,
   type NavCategoryId,
   type NavToolPreset,
 } from '../utils/navPresets';
+import { buildPathForPreset } from '../utils/routing';
 import type { ThemeMode } from '../utils/theme';
 import { PWAInstallButton } from './PWAInstallButton';
 
@@ -91,8 +93,8 @@ export function Navbar({
         >
           {/* Left: Brand + Navigation Categories */}
           <div className="flex items-center gap-4 xl:gap-7 h-full min-w-0">
-            <button
-              type="button"
+            <Link
+              to="/"
               onClick={() => {
                 setOpenCategory(null);
                 openedViaRef.current = null;
@@ -106,7 +108,7 @@ export function Navbar({
                 className="w-9 h-9 rounded-lg object-contain shrink-0"
               />
               <span className="text-lg font-bold tracking-tight">PixelFlows</span>
-            </button>
+            </Link>
 
             {/* Desktop Category Dropdown Triggers & Direct Tool Links */}
             <nav aria-label="PixelFlows tools" className="hidden lg:flex items-center h-full gap-0.5 xl:gap-1">
@@ -119,8 +121,8 @@ export function Navbar({
                   const targetPreset = category.directPreset;
                   return (
                     <div key={category.id} className="relative h-full flex items-center">
-                      <button
-                        type="button"
+                      <Link
+                        to={buildPathForPreset(targetPreset.id)}
                         data-testid={`nav-link-${category.id}`}
                         onClick={() => handleSelectItem(targetPreset)}
                         className={`h-9 px-2.5 xl:px-3 inline-flex items-center text-sm font-semibold whitespace-nowrap shrink-0 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
@@ -130,7 +132,7 @@ export function Navbar({
                         }`}
                       >
                         {category.label}
-                      </button>
+                      </Link>
                       {isActiveCategory && (
                         <span
                           className="absolute bottom-0 left-2.5 right-2.5 h-[2.5px] bg-[#2563EB] dark:bg-[#3B82F6] rounded-t-full"
@@ -222,19 +224,19 @@ export function Navbar({
                                 {column.items.map((item) => {
                                   const isCurrent = activePreset.id === item.id;
                                   return (
-                                    <button
+                                    <Link
                                       key={item.id}
-                                      type="button"
+                                      to={buildPathForPreset(item.id)}
                                       role="menuitem"
                                       onClick={() => handleSelectItem(item)}
-                                      className={`w-full text-left px-3 py-2.5 rounded-lg text-sm transition-colors whitespace-nowrap truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+                                      className={`block w-full text-left px-3 py-2.5 rounded-lg text-sm transition-colors whitespace-nowrap truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
                                         isCurrent
                                           ? 'bg-[#EFF6FF] dark:bg-[#1E3A8A]/40 text-[#2563EB] dark:text-[#60A5FA] font-semibold'
                                           : 'text-[#334155] dark:text-[#CBD5E1] font-medium hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
                                       }`}
                                     >
                                       {item.label}
-                                    </button>
+                                    </Link>
                                   );
                                 })}
                               </div>
@@ -297,8 +299,8 @@ export function Navbar({
                   const isCurrent = activePreset.id === targetPreset.id;
                   return (
                     <div key={category.id} className="py-1.5">
-                      <button
-                        type="button"
+                      <Link
+                        to={buildPathForPreset(targetPreset.id)}
                         onClick={() => handleSelectItem(targetPreset)}
                         className={`w-full py-2 px-2 flex items-center justify-between text-sm font-bold rounded-lg transition-colors ${
                           isCurrent
@@ -308,7 +310,7 @@ export function Navbar({
                       >
                         <span>{targetPreset.label}</span>
                         <ChevronRight className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8]" />
-                      </button>
+                      </Link>
                     </div>
                   );
                 }
@@ -344,18 +346,18 @@ export function Navbar({
                               {col.items.map((item) => {
                                 const isCurrent = activePreset.id === item.id;
                                 return (
-                                  <button
+                                  <Link
                                     key={item.id}
-                                    type="button"
+                                    to={buildPathForPreset(item.id)}
                                     onClick={() => handleSelectItem(item)}
-                                    className={`px-2.5 py-2 rounded-lg text-xs font-semibold text-left truncate transition-colors ${
+                                    className={`block px-2.5 py-2 rounded-lg text-xs font-semibold text-left truncate transition-colors ${
                                       isCurrent
                                         ? 'bg-[#EFF6FF] dark:bg-[#1E3A8A]/40 text-[#2563EB] dark:text-[#60A5FA]'
                                         : 'text-[#475569] dark:text-[#CBD5E1] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B] hover:text-[#0F172A] dark:hover:text-white'
                                     }`}
                                   >
                                     {item.label}
-                                  </button>
+                                  </Link>
                                 );
                               })}
                             </div>
@@ -386,13 +388,13 @@ export function Navbar({
           className="bg-[#F8FAFC] dark:bg-[#0B1120] border-b border-[#E2E8F0]/70 dark:border-[#1E293B] print:hidden"
         >
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-1.5 text-xs text-[#64748B] dark:text-[#94A3B8]">
-            <button
-              type="button"
+            <Link
+              to="/"
               onClick={onLogoClick}
               className="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors font-medium"
             >
               Home
-            </button>
+            </Link>
             <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8] dark:text-[#475569]" aria-hidden="true" />
             <span className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">{activePreset.label}</span>
           </div>

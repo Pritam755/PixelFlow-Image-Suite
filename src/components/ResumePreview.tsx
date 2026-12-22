@@ -45,9 +45,9 @@ export function ResumePreview({ data }: ResumePreviewProps) {
           }
           style={isClassic ? { borderColor: accent } : undefined}
         >
-          <h1 className="text-2xl sm:text-[26px] font-extrabold tracking-tight text-[#0F172A] leading-tight">
+          <p className="text-2xl sm:text-[26px] font-extrabold tracking-tight text-[#0F172A] leading-tight">
             {personal.fullName.trim() || 'Your Name'}
-          </h1>
+          </p>
           {personal.jobTitle.trim() && (
             <p
               className={`mt-1 text-sm font-semibold ${isClassic ? 'italic' : ''}`}

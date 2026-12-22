@@ -4,17 +4,20 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { BatchStrip } from './components/BatchStrip';
 import { EditorSidebar } from './components/EditorSidebar';
 import { Footer } from './components/Footer';
 import { InfoPages } from './components/InfoPages';
 import { LandingView } from './components/LandingView';
 import { Navbar } from './components/Navbar';
+import { NotFoundPage } from './components/NotFoundPage';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PdfWorkspace } from './components/PdfWorkspace';
 import { PreviewCanvas } from './components/PreviewCanvas';
 import { ResultsView } from './components/ResultsView';
 import { ResumeBuilderWorkspace } from './components/ResumeBuilderWorkspace';
+import { SeoHead } from './components/SeoHead';
 import {
   SOCIAL_PRESETS,
   type CropAspectPreset,
@@ -54,10 +57,12 @@ import {
   type NavToolPreset,
 } from './utils/navPresets';
 import {
-  buildHashForPage,
-  buildHashForPreset,
-  getMetadataForRoute,
-  parseHashRoute,
+  buildPathForPage,
+  buildPathForPreset,
+  LEGACY_REDIRECTS,
+  PUBLIC_CANONICAL_ROUTES,
+  resolveLegacyHashToPath,
+  type CanonicalRouteEntry,
   type InfoPageId,
 } from './utils/routing';
 import {
@@ -94,17 +99,35 @@ const DEFAULT_EXPORT: ExportSettings = {
 };
 
 export default function App() {
-  const initialRoute = useMemo(() => parseHashRoute(window.location.hash), []);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const normalizedPathname = useMemo(() => {
+    const p = location.pathname.replace(/\/+$/, '');
+    return p === '' ? '/' : p.toLowerCase();
+  }, [location.pathname]);
+
+  const matchedCanonicalEntry: CanonicalRouteEntry | null = useMemo(
+    () => PUBLIC_CANONICAL_ROUTES.find((entry) => entry.path === normalizedPathname) ?? null,
+    [normalizedPathname]
+  );
+
+  const isLegacyRedirect = Boolean(LEGACY_REDIRECTS[normalizedPathname]);
+  const isNotFound = !matchedCanonicalEntry && !isLegacyRedirect;
+
   const initialPreset = useMemo(
     () =>
-      initialRoute.kind === 'tool'
-        ? getNavPresetById(initialRoute.presetId)
+      matchedCanonicalEntry && matchedCanonicalEntry.route.kind === 'tool'
+        ? getNavPresetById(matchedCanonicalEntry.route.presetId)
         : getNavPresetById('image-resizer'),
-    [initialRoute]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
   );
 
   const [activeInfoPage, setActiveInfoPage] = useState<InfoPageId | null>(
-    initialRoute.kind === 'page' ? initialRoute.pageId : null
+    matchedCanonicalEntry && matchedCanonicalEntry.route.kind === 'page'
+      ? matchedCanonicalEntry.route.pageId
+      : null
   );
   const [activePreset, setActivePreset] = useState<NavToolPreset>(initialPreset);
   const [activeTool, setActiveTool] = useState<ToolMode>(initialPreset.toolMode);
@@ -151,33 +174,13 @@ export default function App() {
     };
   }, []);
 
-  // Dynamically update document title and SEO meta tags for active tool or info page
+  // Redirect legacy hash bookmarks (e.g. /#/about, /#/png-to-jpg) to clean BrowserRouter paths
   useEffect(() => {
-    const route = activeInfoPage
-      ? ({ kind: 'page', pageId: activeInfoPage } as const)
-      : ({ kind: 'tool', presetId: activePreset.id } as const);
-    const meta = getMetadataForRoute(route);
-    document.title = meta.title;
-
-    const updateMetaTag = (selector: string, content: string) => {
-      const el = document.querySelector<HTMLMetaElement>(selector);
-      if (el) el.setAttribute('content', content);
-    };
-
-    updateMetaTag('meta[name="description"]', meta.description);
-    updateMetaTag('meta[property="og:title"]', meta.title);
-    updateMetaTag('meta[property="og:description"]', meta.description);
-    updateMetaTag('meta[name="twitter:title"]', meta.title);
-    updateMetaTag('meta[name="twitter:description"]', meta.description);
-
-    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
-    const ogImageUrl = `${window.location.origin}/og-image.png`;
-    const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
-    updateMetaTag('meta[property="og:url"]', canonicalUrl);
-    updateMetaTag('meta[property="og:image"]', ogImageUrl);
-    updateMetaTag('meta[name="twitter:image"]', ogImageUrl);
-  }, [activeInfoPage, activePreset]);
+    const legacyTarget = resolveLegacyHashToPath(location.hash);
+    if (legacyTarget) {
+      navigate(legacyTarget, { replace: true });
+    }
+  }, [location.hash, navigate]);
 
   const activeImage = useMemo(() => {
     if (images.length === 0) return null;
@@ -466,17 +469,18 @@ export default function App() {
     setUploadError(null);
   }
 
-  const applyPresetConfig = useCallback((preset: NavToolPreset, updateHash: boolean) => {
-    setActiveInfoPage(null);
-    setActivePreset(preset);
-    setActiveTool(preset.toolMode);
+  const applyPresetConfig = useCallback(
+    (preset: NavToolPreset, updateRoute: boolean) => {
+      setActiveInfoPage(null);
+      setActivePreset(preset);
+      setActiveTool(preset.toolMode);
 
-    if (updateHash) {
-      const nextHash = buildHashForPreset(preset.id);
-      if (window.location.hash !== nextHash) {
-        window.history.pushState(null, '', nextHash);
+      if (updateRoute) {
+        const nextPath = buildPathForPreset(preset.id);
+        if (location.pathname !== nextPath) {
+          navigate(nextPath);
+        }
       }
-    }
 
     if (preset.defaultFormat !== undefined || preset.defaultQuality !== undefined) {
       setExportSettings((prev) => ({
@@ -515,44 +519,34 @@ export default function App() {
       prev?.forEach((r) => URL.revokeObjectURL(r.previewUrl));
       return null;
     });
-  }, []);
+  }, [location.pathname, navigate]);
 
-  // Apply initial preset settings if user landed directly on a preset hash (e.g. #/png-to-jpg)
+  // Sync active tool/info page state whenever the BrowserRouter URL changes
   useEffect(() => {
-    if (initialRoute.kind === 'tool' && initialRoute.presetId !== 'image-resizer') {
-      applyPresetConfig(getNavPresetById(initialRoute.presetId), false);
+    if (!matchedCanonicalEntry) return;
+    if (matchedCanonicalEntry.route.kind === 'page') {
+      setActiveInfoPage(matchedCanonicalEntry.route.pageId);
+    } else {
+      const targetPreset = getNavPresetById(matchedCanonicalEntry.route.presetId);
+      applyPresetConfig(targetPreset, false);
     }
-  }, [initialRoute, applyPresetConfig]);
-
-  // Listen for browser Back/Forward hash navigation
-  useEffect(() => {
-    function handleHashChange() {
-      const parsed = parseHashRoute(window.location.hash);
-      if (parsed.kind === 'page') {
-        setActiveInfoPage(parsed.pageId);
-      } else {
-        applyPresetConfig(getNavPresetById(parsed.presetId), false);
-      }
-    }
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
-  }, [applyPresetConfig]);
+  }, [matchedCanonicalEntry, applyPresetConfig]);
 
   function handleSelectPreset(preset: NavToolPreset) {
-    applyPresetConfig(preset, true);
+    applyPresetConfig(preset, false);
   }
 
   function handleSelectInfoPage(pageId: InfoPageId) {
     setActiveInfoPage(pageId);
-    const nextHash = buildHashForPage(pageId);
-    if (window.location.hash !== nextHash) {
-      window.history.pushState(null, '', nextHash);
+    const nextPath = buildPathForPage(pageId);
+    if (location.pathname !== nextPath) {
+      navigate(nextPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function handleLogoClick() {
-    applyPresetConfig(getNavPresetById('image-resizer'), true);
+    applyPresetConfig(getNavPresetById('image-resizer'), false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -896,7 +890,9 @@ export default function App() {
   const hasPdfWorkspaceFiles =
     activePdfMode === 'image-to-pdf' ? pdfImageItems.length > 0 : pdfDocs.length > 0;
 
-  const viewState = activeInfoPage
+  const viewState = isNotFound
+    ? 'not-found'
+    : activeInfoPage
     ? 'info'
     : isResumeWorkspaceActive
     ? 'resume-builder'
@@ -967,40 +963,62 @@ export default function App() {
       />
 
       <main className="flex-1 flex flex-col">
-        {viewState === 'info' && activeInfoPage && (
-          <InfoPages
-            pageId={activeInfoPage}
-            onBackHome={() => {
-              setActiveInfoPage(null);
-              const nextHash = buildHashForPreset(activePreset.id);
-              if (window.location.hash !== nextHash) {
-                window.history.pushState(null, '', nextHash);
+        <Routes>
+          {Object.entries(LEGACY_REDIRECTS).map(([from, to]) => (
+            <Route key={from} path={from} element={<Navigate to={to} replace />} />
+          ))}
+
+          {PUBLIC_CANONICAL_ROUTES.map((entry) => (
+            <Route
+              key={entry.path}
+              path={entry.path}
+              element={
+                <>
+                  <SeoHead
+                    title={entry.title}
+                    description={entry.description}
+                    canonicalPath={entry.path}
+                  />
+                  {entry.route.kind === 'page' && (
+                    <InfoPages
+                      pageId={entry.route.pageId}
+                      onBackHome={() => {
+                        setActiveInfoPage(null);
+                        applyPresetConfig(getNavPresetById('image-resizer'), false);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                    />
+                  )}
+
+                  {entry.route.kind === 'tool' && viewState === 'landing' && (
+                    <LandingView
+                      activeTool={activeTool}
+                      activePdfMode={activePdfMode}
+                      theme={theme}
+                      headingOverride={activePreset.heading}
+                      subtitleOverride={activePreset.subtitle}
+                      onSelectFiles={
+                        activePdfMode === 'image-to-pdf'
+                          ? handleIngestPdfImages
+                          : activePdfMode
+                          ? handleIngestPdfFiles
+                          : handleIngestFiles
+                      }
+                      onTriggerFilePicker={handleTriggerFilePicker}
+                      uploadError={isLoadingPdf ? 'Opening PDF in browser…' : uploadError}
+                    />
+                  )}
+
+                  {entry.route.kind === 'tool' && viewState === 'resume-builder' && (
+                    <ResumeBuilderWorkspace />
+                  )}
+                </>
               }
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-          />
-        )}
+            />
+          ))}
 
-        {viewState === 'landing' && (
-          <LandingView
-            activeTool={activeTool}
-            activePdfMode={activePdfMode}
-            theme={theme}
-            headingOverride={activePreset.heading}
-            subtitleOverride={activePreset.subtitle}
-            onSelectFiles={
-              activePdfMode === 'image-to-pdf'
-                ? handleIngestPdfImages
-                : activePdfMode
-                ? handleIngestPdfFiles
-                : handleIngestFiles
-            }
-            onTriggerFilePicker={handleTriggerFilePicker}
-            uploadError={isLoadingPdf ? 'Opening PDF in browser…' : uploadError}
-          />
-        )}
-
-        {viewState === 'resume-builder' && <ResumeBuilderWorkspace />}
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
 
         {viewState === 'pdf-editor' && activePdfMode && (
           <PdfWorkspace

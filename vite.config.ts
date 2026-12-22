@@ -55,6 +55,7 @@ export default defineConfig(() => {
             /^\/sitemap\.xml$/,
             /^\/browserconfig\.xml$/,
             /^\/BingSiteAuth\.xml$/,
+            /^\/_redirects$/,
             /^\/[a-f0-9-]{8,}\.txt$/i,
           ],
           runtimeCaching: [

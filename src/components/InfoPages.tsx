@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowLeft, Check, CheckCircle2, Clock, Copy, Mail, Send } from 'lucide-react';
 import type { InfoPageId } from '../utils/routing';
 
@@ -17,17 +18,14 @@ export function InfoPages({ pageId, onBackHome }: InfoPagesProps) {
     >
       <div className="max-w-[760px] mx-auto">
         <div className="mb-6">
-          <a
-            href="#/resize"
-            onClick={(e) => {
-              e.preventDefault();
-              onBackHome();
-            }}
+          <Link
+            to="/"
+            onClick={() => onBackHome()}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] dark:text-[#60A5FA] hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-md py-1"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Back to PixelFlows</span>
-          </a>
+          </Link>
         </div>
 
         <article className="bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#243247] rounded-2xl p-6 sm:p-10">
