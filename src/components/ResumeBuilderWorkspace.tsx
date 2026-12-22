@@ -228,13 +228,13 @@ export function ResumeBuilderWorkspace() {
       className="flex-1 flex flex-col max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 gap-4 print:p-0 print:m-0"
     >
       {/* Top Toolbar */}
-      <div className="bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#243247] rounded-2xl p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <div className="flex flex-wrap items-center gap-3 min-w-0">
-          <div>
+      <div className="bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#243247] rounded-2xl p-4 sm:px-5 flex flex-col xl:flex-row xl:flex-wrap xl:items-center xl:justify-between gap-3.5 print:hidden min-w-0">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 min-w-0">
+          <div className="min-w-0">
             <h1 className="text-base sm:text-lg font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
               Resume Builder
             </h1>
-            <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+            <p className="text-xs sm:text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
               Saved locally in your browser · Exports selectable vector PDF
             </p>
           </div>
@@ -242,7 +242,7 @@ export function ResumeBuilderWorkspace() {
           <div className="h-6 w-px bg-[#E2E8F0] dark:bg-[#243247] hidden sm:block" aria-hidden="true" />
 
           {/* Template Picker */}
-          <div className="inline-flex rounded-lg bg-[#F1F5F9] dark:bg-[#0B1120] p-0.5 border border-[#E2E8F0] dark:border-[#243247]">
+          <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto rounded-xl sm:rounded-lg bg-[#F1F5F9] dark:bg-[#0B1120] p-1 sm:p-0.5 border border-[#E2E8F0] dark:border-[#243247] gap-1 sm:gap-0">
             {TEMPLATE_OPTIONS.map((tpl) => {
               const active = resume.style.template === tpl.id;
               return (
@@ -251,7 +251,7 @@ export function ResumeBuilderWorkspace() {
                   type="button"
                   data-testid={`resume-template-${tpl.id}`}
                   onClick={() => updateStyle({ template: tpl.id })}
-                  className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+                  className={`h-8 sm:h-auto px-2.5 sm:py-1 rounded-lg sm:rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
                     active
                       ? 'bg-white dark:bg-[#1E293B] text-[#2563EB] dark:text-[#60A5FA] shadow-xs'
                       : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
@@ -263,68 +263,69 @@ export function ResumeBuilderWorkspace() {
             })}
           </div>
 
-          {/* Accent Swatches */}
-          <div className="flex items-center gap-1.5" role="group" aria-label="Accent color">
-            {RESUME_ACCENT_SWATCHES.map((swatch) => {
-              const selected = resume.style.accentColor.toLowerCase() === swatch.hex.toLowerCase();
-              return (
-                <button
-                  key={swatch.id}
-                  type="button"
-                  title={swatch.label}
-                  aria-label={`Accent color ${swatch.label}`}
-                  aria-pressed={selected}
-                  onClick={() => updateStyle({ accentColor: swatch.hex })}
-                  className={`w-5 h-5 rounded-full transition-transform ${
-                    selected
-                      ? 'ring-2 ring-offset-2 ring-[#2563EB] dark:ring-offset-[#111827] scale-110'
-                      : 'hover:scale-110 opacity-85 hover:opacity-100'
-                  }`}
-                  style={{ backgroundColor: swatch.hex }}
-                />
-              );
-            })}
-          </div>
+          {/* Accent Swatches + Page Size */}
+          <div className="flex items-center justify-between sm:justify-start gap-3 w-full sm:w-auto">
+            <div className="flex items-center gap-2 sm:gap-1.5" role="group" aria-label="Accent color">
+              {RESUME_ACCENT_SWATCHES.map((swatch) => {
+                const selected = resume.style.accentColor.toLowerCase() === swatch.hex.toLowerCase();
+                return (
+                  <button
+                    key={swatch.id}
+                    type="button"
+                    title={swatch.label}
+                    aria-label={`Accent color ${swatch.label}`}
+                    aria-pressed={selected}
+                    onClick={() => updateStyle({ accentColor: swatch.hex })}
+                    className={`w-6 h-6 sm:w-5 sm:h-5 rounded-full transition-transform shrink-0 ${
+                      selected
+                        ? 'ring-2 ring-offset-2 ring-[#2563EB] dark:ring-offset-[#111827] scale-105'
+                        : 'hover:scale-110 opacity-85 hover:opacity-100'
+                    }`}
+                    style={{ backgroundColor: swatch.hex }}
+                  />
+                );
+              })}
+            </div>
 
-          {/* Page Size */}
-          <select
-            aria-label="Paper size"
-            value={resume.style.pageSize}
-            onChange={(e) => updateStyle({ pageSize: e.target.value as ResumePageSize })}
-            className="h-8 px-2 rounded-lg border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0B1120] text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9] focus:outline-none focus:border-[#2563EB]"
-          >
-            <option value="letter">US Letter</option>
-            <option value="a4">A4</option>
-          </select>
+            <select
+              aria-label="Paper size"
+              value={resume.style.pageSize}
+              onChange={(e) => updateStyle({ pageSize: e.target.value as ResumePageSize })}
+              className="h-9 sm:h-8 px-2.5 sm:px-2 rounded-lg border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0B1120] text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9] focus:outline-none focus:border-[#2563EB] shrink-0"
+            >
+              <option value="letter">US Letter</option>
+              <option value="a4">A4</option>
+            </select>
+          </div>
         </div>
 
         {/* Actions */}
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="grid grid-cols-3 sm:flex sm:flex-wrap sm:items-center gap-2 w-full xl:w-auto sm:justify-end pt-2 sm:pt-0 border-t sm:border-t-0 border-[#E2E8F0] dark:border-[#1E293B]">
           <button
             type="button"
             onClick={() => setResume(createSampleResume())}
-            className="h-9 px-3 rounded-lg border border-[#E2E8F0] dark:border-[#243247] bg-[#F8FAFC] dark:bg-[#1E293B] hover:bg-[#F1F5F9] dark:hover:bg-[#273549] text-xs font-semibold text-[#334155] dark:text-[#CBD5E1] inline-flex items-center gap-1.5 transition-colors"
+            className="h-10 sm:h-9 px-2.5 sm:px-3 rounded-lg border border-[#E2E8F0] dark:border-[#243247] bg-[#F8FAFC] dark:bg-[#1E293B] hover:bg-[#F1F5F9] dark:hover:bg-[#273549] text-xs font-semibold text-[#334155] dark:text-[#CBD5E1] inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA] shrink-0" />
             <span>Sample</span>
           </button>
 
           <button
             type="button"
             onClick={() => setResume(createBlankResume())}
-            className="h-9 px-3 rounded-lg border border-[#E2E8F0] dark:border-[#243247] bg-[#F8FAFC] dark:bg-[#1E293B] hover:bg-[#F1F5F9] dark:hover:bg-[#273549] text-xs font-semibold text-[#334155] dark:text-[#CBD5E1] inline-flex items-center gap-1.5 transition-colors"
+            className="h-10 sm:h-9 px-2.5 sm:px-3 rounded-lg border border-[#E2E8F0] dark:border-[#243247] bg-[#F8FAFC] dark:bg-[#1E293B] hover:bg-[#F1F5F9] dark:hover:bg-[#273549] text-xs font-semibold text-[#334155] dark:text-[#CBD5E1] inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw className="w-3.5 h-3.5 shrink-0" />
             <span>Clear</span>
           </button>
 
           <button
             type="button"
             onClick={() => window.print()}
-            className="h-9 px-3 rounded-lg border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#1E293B] hover:bg-[#F8FAFC] dark:hover:bg-[#273549] text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9] inline-flex items-center gap-1.5 transition-colors"
+            className="h-10 sm:h-9 px-2.5 sm:px-3 rounded-lg border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#1E293B] hover:bg-[#F8FAFC] dark:hover:bg-[#273549] text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9] inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
           >
-            <Printer className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Print</span>
+            <Printer className="w-3.5 h-3.5 shrink-0" />
+            <span>Print</span>
           </button>
 
           <button
@@ -332,12 +333,12 @@ export function ResumeBuilderWorkspace() {
             data-testid="resume-download-pdf"
             onClick={handleDownloadPdf}
             disabled={isExporting}
-            className="h-9 px-4 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] disabled:bg-[#93C5FD] dark:disabled:bg-[#1E3A8A] text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs transition-colors whitespace-nowrap"
+            className="col-span-3 sm:col-span-1 h-10 sm:h-9 px-4 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] disabled:bg-[#93C5FD] dark:disabled:bg-[#1E3A8A] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 shadow-xs transition-colors whitespace-nowrap"
           >
             {isExporting ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
             ) : (
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-3.5 h-3.5 shrink-0" />
             )}
             <span>{isExporting ? 'Exporting…' : 'Download PDF'}</span>
           </button>
@@ -393,7 +394,7 @@ export function ResumeBuilderWorkspace() {
           <div
             role="tablist"
             aria-label="Resume sections"
-            className="grid grid-cols-5 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] p-1 gap-1"
+            className="flex items-stretch justify-between sm:grid sm:grid-cols-5 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] p-1 gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {SECTION_TABS.map((tab) => {
               const Icon = tab.icon;
@@ -405,14 +406,14 @@ export function ResumeBuilderWorkspace() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveSection(tab.id)}
-                  className={`py-2 px-1 rounded-lg flex flex-col items-center gap-1 text-[11px] font-semibold transition-colors ${
+                  className={`py-2 px-2 sm:px-1 rounded-lg flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors shrink-0 grow sm:min-w-0 whitespace-nowrap ${
                     active
                       ? 'bg-white dark:bg-[#1E293B] text-[#2563EB] dark:text-[#60A5FA] shadow-xs'
                       : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span className="truncate max-w-full">{tab.label}</span>
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span>{tab.label}</span>
                 </button>
               );
             })}
