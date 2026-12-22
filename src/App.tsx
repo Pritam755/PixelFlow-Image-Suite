@@ -992,6 +992,7 @@ export default function App() {
 
                   {entry.route.kind === 'tool' && viewState === 'landing' && (
                     <LandingView
+                      routePath={entry.path}
                       activeTool={activeTool}
                       activePdfMode={activePdfMode}
                       theme={theme}

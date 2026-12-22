@@ -14,11 +14,13 @@ import { motion } from 'motion/react';
 import type { ToolMode } from '../types/editor';
 import type { PdfToolMode } from '../types/pdf';
 import type { ThemeMode } from '../utils/theme';
+import { getRouteCopy, type FeatureIconKey } from '../data/routeCopy';
 import { Hero3DCanvas } from './Hero3DCanvas';
 import { Tilt3DCard } from './Tilt3DCard';
 import { ToolGuideSection } from './ToolGuideSection';
 
 interface LandingViewProps {
+  routePath: string;
   activeTool: ToolMode;
   activePdfMode?: PdfToolMode;
   theme: ThemeMode;
@@ -74,95 +76,17 @@ const TOOL_COPY: Record<ToolMode, { heading: string; subtitle: string; ctaLabel:
   },
 };
 
-const HOW_TO_STEPS = [
-  {
-    number: '1',
-    title: 'Select your images',
-    description:
-      'Click "Select Images" or drag and drop one or multiple JPG, PNG, WebP, GIF, or BMP files straight from your computer.',
-  },
-  {
-    number: '2',
-    title: 'Choose size & settings',
-    description:
-      'Adjust pixel dimensions, percentages, crop bounds, rotation, format, quality, or an exact target file size in KB.',
-  },
-  {
-    number: '3',
-    title: 'Download instantly',
-    description:
-      'Export individual edited images or save your entire processed batch in one click as a clean ZIP archive.',
-  },
-];
-
-const FEATURE_CARDS = [
-  {
-    icon: Sparkles,
-    title: 'Perfect Quality',
-    description:
-      'High-precision progressive HTML5 canvas smoothing keeps edges sharp and colors faithful at every dimension.',
-  },
-  {
-    icon: Zap,
-    title: 'Lightning Fast',
-    description:
-      'Zero server uploads or queue wait times. Every resize, crop, and compression finishes locally in milliseconds.',
-  },
-  {
-    icon: SlidersHorizontal,
-    title: 'Easy To Use',
-    description:
-      'Intuitive controls for pixels, centimeters, inches, percentages, aspect-ratio locking, and social media presets.',
-  },
-  {
-    icon: Globe,
-    title: 'Works Anywhere',
-    description:
-      'Runs smoothly across modern desktop, tablet, and mobile browsers on macOS, Windows, Linux, iOS, and Android.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Privacy Guaranteed',
-    description:
-      'Your images never leave your device. All decoding, editing, and ZIP packaging happen strictly inside your browser memory.',
-  },
-  {
-    icon: UserCheck,
-    title: 'No Account Needed',
-    description:
-      'Unlimited single and batch processing with zero sign-ups, zero watermarks, and zero paywalls.',
-  },
-];
-
-const FAQ_ITEMS = [
-  {
-    question: 'Which image formats are supported?',
-    answer:
-      'You can open JPG/JPEG, PNG, WebP, GIF, and BMP images directly from your device. You can export your edited images in their original format or convert them to JPG, PNG, or WebP.',
-  },
-  {
-    question: 'Are my photos uploaded to a server?',
-    answer:
-      'No. Every operation runs 100% locally inside your browser using HTML5 Canvas APIs and in-memory file blobs. Your files never leave your computer or phone.',
-  },
-  {
-    question: 'How is transparency handled when resizing or converting?',
-    answer:
-      'Alpha transparency is fully preserved when exporting to PNG or WebP. When exporting a transparent image to JPG (which does not support transparency), transparent areas are cleanly filled with solid white (#FFFFFF) instead of turning black.',
-  },
-  {
-    question: 'How does the Target File Size (KB) feature work?',
-    answer:
-      'When you enter a target KB size for JPG or WebP exports, the editor runs a fast binary-search quality optimization loop on the canvas to find the highest visual quality that fits at or just under your target file size.',
-  },
-  {
-    question: 'Can I resize or convert multiple images at the same time?',
-    answer:
-      'Yes. Select or drop multiple files at once to open them in the batch workspace strip. Once processed, you can download each image individually or click "Download All as ZIP" to get all files together.',
-  },
-];
+const FEATURE_ICON_MAP: Record<FeatureIconKey, typeof Sparkles> = {
+  sparkles: Sparkles,
+  zap: Zap,
+  sliders: SlidersHorizontal,
+  globe: Globe,
+  shield: ShieldCheck,
+  user: UserCheck,
+};
 
 export function LandingView({
+  routePath,
   activeTool,
   activePdfMode,
   theme,
@@ -175,6 +99,7 @@ export function LandingView({
   const [isDragging, setIsDragging] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const isPdfAcceptMode = Boolean(activePdfMode && activePdfMode !== 'image-to-pdf');
+  const routeCopy = getRouteCopy(routePath);
   const baseCopy = TOOL_COPY[activeTool];
   const copy = {
     heading: headingOverride ?? baseCopy.heading,
@@ -336,15 +261,15 @@ export function LandingView({
         <div className="max-w-[1120px] mx-auto">
           <div className="text-center max-w-xl mx-auto mb-10">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
-              How to Edit Your Images in 3 Steps
+              {routeCopy.howTo.heading}
             </h2>
             <p className="mt-2 text-sm sm:text-base text-[#475569] dark:text-[#94A3B8]">
-              Fast, predictable local processing from selection to download.
+              {routeCopy.howTo.subtitle}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 scene-3d-stage">
-            {HOW_TO_STEPS.map((step, index) => (
+            {routeCopy.howTo.steps.map((step, index) => (
               <motion.div
                 key={step.number}
                 initial={{ opacity: 0, y: 18, rotateX: 8 }}
@@ -385,16 +310,16 @@ export function LandingView({
         <div className="max-w-[1120px] mx-auto">
           <div className="text-center max-w-xl mx-auto mb-10">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
-              Built for Speed, Quality, and Privacy
+              {routeCopy.features.heading}
             </h2>
             <p className="mt-2 text-sm sm:text-base text-[#475569] dark:text-[#94A3B8]">
-              Everything you need for everyday image preparation without leaving your browser.
+              {routeCopy.features.subtitle}
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 scene-3d-stage">
-            {FEATURE_CARDS.map((feature, index) => {
-              const Icon = feature.icon;
+            {routeCopy.features.cards.map((feature, index) => {
+              const Icon = FEATURE_ICON_MAP[feature.icon];
               return (
                 <motion.div
                   key={feature.title}
@@ -434,15 +359,15 @@ export function LandingView({
         <div className="max-w-[780px] mx-auto">
           <div className="text-center mb-8">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
-              Frequently Asked Questions
+              {routeCopy.faq.heading}
             </h2>
             <p className="mt-2 text-sm sm:text-base text-[#475569] dark:text-[#94A3B8]">
-              Answers about formats, transparency, target file size compression, and privacy.
+              {routeCopy.faq.subtitle}
             </p>
           </div>
 
           <div className="divide-y divide-[#E2E8F0] dark:divide-[#1E293B] border border-[#E2E8F0] dark:border-[#243247] rounded-xl bg-white dark:bg-[#111827] overflow-hidden">
-            {FAQ_ITEMS.map((item, idx) => {
+            {routeCopy.faq.items.map((item, idx) => {
               const isOpen = openFaqIndex === idx;
               return (
                 <div key={item.question}>
