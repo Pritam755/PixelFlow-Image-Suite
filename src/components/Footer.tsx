@@ -60,21 +60,11 @@ export function Footer({ onSelectPreset, onSelectPage }: FooterProps) {
           {/* Brand Summary Column */}
           <div className="space-y-3 sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2.5 text-[#0F172A] dark:text-[#F8FAFC]">
-              <span
-                className="w-7 h-7 rounded-lg bg-[#2563EB] flex items-center justify-center shrink-0"
-                aria-hidden="true"
-              >
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
-                  <path
-                    d="M4 7V4H7M13 4H16V7M16 13V16H13M7 16H4V13"
-                    stroke="white"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <rect x="7" y="7" width="6" height="6" rx="1" fill="white" />
-                </svg>
-              </span>
+              <img
+                src="/assets/aistudio/Girl_with_a_Pearl_Earring_Portrait_23e9bb4d.png"
+                alt="PixelFlows logo"
+                className="w-8 h-8 rounded-lg object-contain shrink-0"
+              />
               <span className="text-base font-bold tracking-tight">PixelFlows</span>
             </div>
             <p className="text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">

@@ -100,21 +100,11 @@ export function Navbar({
               }}
               className="flex items-center gap-2.5 text-[#0F172A] dark:text-[#F8FAFC] hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-lg py-1"
             >
-              <span
-                className="w-8 h-8 rounded-lg bg-[#2563EB] flex items-center justify-center shrink-0"
-                aria-hidden="true"
-              >
-                <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
-                  <path
-                    d="M4 7V4H7M13 4H16V7M16 13V16H13M7 16H4V13"
-                    stroke="white"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <rect x="7" y="7" width="6" height="6" rx="1" fill="white" />
-                </svg>
-              </span>
+              <img
+                src="/assets/aistudio/Girl_with_a_Pearl_Earring_Portrait_23e9bb4d.png"
+                alt="PixelFlows logo"
+                className="w-9 h-9 rounded-lg object-contain shrink-0"
+              />
               <span className="text-lg font-bold tracking-tight">PixelFlows</span>
             </button>
 
