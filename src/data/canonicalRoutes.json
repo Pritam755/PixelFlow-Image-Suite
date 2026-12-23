@@ -1,0 +1,591 @@
+{
+  "siteOrigin": "https://pixelflows.xyz",
+  "lastmod": "2026-12-22",
+  "routes": [
+    {
+      "path": "/",
+      "route": {
+        "kind": "tool",
+        "presetId": "image-resizer"
+      },
+      "title": "PixelFlows – Free Image, PDF & Resume Builder Suite",
+      "description": "Resize, crop, compress, and convert images, edit PDFs, and build ATS-friendly resumes privately in your browser with PixelFlows. Free, no uploads.",
+      "priority": "1.0",
+      "changefreq": "weekly",
+      "h1": "Easily resize images online for free.",
+      "summary": "Scale photos by exact pixels, print units, percentages, or social media presets directly inside your browser — zero uploads required."
+    },
+    {
+      "path": "/bulk-resize",
+      "route": {
+        "kind": "tool",
+        "presetId": "bulk-resize"
+      },
+      "title": "Bulk Image Resizer – Batch Resize & ZIP | PixelFlows",
+      "description": "Resize dozens of JPG, PNG, and WebP photos at once directly in your browser and download the entire resized batch in one clean ZIP archive for free.",
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "h1": "Bulk resize multiple images at once.",
+      "summary": "Drop dozens of images together, apply consistent dimensions or percentage scaling, and download everything in one ZIP archive."
+    },
+    {
+      "path": "/crop",
+      "route": {
+        "kind": "tool",
+        "presetId": "crop-image"
+      },
+      "title": "Crop Image Online Free – Exact Ratio Tool | PixelFlows",
+      "description": "Crop JPG, PNG, and WebP photos online with freeform drag handles, rule-of-thirds guides, and 1:1, 16:9, 4:3, and 9:16 presets locally with zero uploads.",
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "h1": "Crop images online for free.",
+      "summary": "Frame your images with freeform selection, rule-of-thirds guides, and aspect ratio presets locally on your device."
+    },
+    {
+      "path": "/compress",
+      "route": {
+        "kind": "tool",
+        "presetId": "image-compressor"
+      },
+      "title": "Compress Image Online – Target KB Tool | PixelFlows",
+      "description": "Shrink JPG, PNG, and WebP file sizes privately in your browser using adjustable quality sliders or exact target KB optimization with zero server uploads.",
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "h1": "Compress images online for free.",
+      "summary": "Shrink JPG, PNG, and WebP file sizes using adjustable quality or an exact target KB limit locally in your browser."
+    },
+    {
+      "path": "/convert",
+      "route": {
+        "kind": "tool",
+        "presetId": "image-converter"
+      },
+      "title": "Image Converter – JPG, PNG & WebP Free | PixelFlows",
+      "description": "Convert images between JPG, PNG, and WebP instantly in your browser. Preserves alpha transparency for PNG and WebP with clean white backgrounds for JPG.",
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "h1": "Convert image formats online for free.",
+      "summary": "Instantly convert between JPG, PNG, and WebP locally with alpha transparency preservation or clean white backgrounds."
+    },
+    {
+      "path": "/rotate",
+      "route": {
+        "kind": "tool",
+        "presetId": "rotate-image"
+      },
+      "title": "Rotate & Flip Image Online Free Locally | PixelFlows",
+      "description": "Rotate photos left or right in sharp 90-degree increments and mirror horizontally or vertically directly in your browser with fast local processing.",
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "h1": "Rotate images online for free.",
+      "summary": "Turn photos left or right in crisp 90° increments with instant local canvas rendering."
+    },
+    {
+      "path": "/flip-image",
+      "route": {
+        "kind": "tool",
+        "presetId": "flip-image"
+      },
+      "title": "Flip Image Horizontally or Vertically | PixelFlows",
+      "description": "Mirror any JPG, PNG, or WebP image horizontally or vertically in milliseconds directly inside your browser with crisp quality and zero file uploads.",
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "h1": "Flip images horizontally or vertically.",
+      "summary": "Mirror any image horizontally or vertically inside your browser with zero quality loss."
+    },
+    {
+      "path": "/color-picker",
+      "route": {
+        "kind": "tool",
+        "presetId": "color-picker"
+      },
+      "title": "Image Color Picker – HEX, RGB & HSL Codes | PixelFlows",
+      "description": "Inspect any pixel locally from an uploaded photo to copy exact HEX, RGB, and HSL color values and build a reusable swatch palette with zero uploads.",
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "h1": "Pick exact colors from any image.",
+      "summary": "Inspect any pixel locally to copy accurate HEX, RGB, and HSL values and build a custom color palette in seconds."
+    },
+    {
+      "path": "/image-enlarger",
+      "route": {
+        "kind": "tool",
+        "presetId": "image-enlarger"
+      },
+      "title": "Free Image Enlarger – Upscale Photos Locally | PixelFlows",
+      "description": "Enlarge small JPG, PNG, and WebP graphics to 150% or custom pixel sizes using smooth high-precision browser canvas resampling without any server uploads.",
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "h1": "Enlarge images online for free.",
+      "summary": "Scale images up cleanly to 150% or custom pixel dimensions using high-precision browser canvas smoothing."
+    },
+    {
+      "path": "/pdf-editor",
+      "route": {
+        "kind": "tool",
+        "presetId": "pdf-editor"
+      },
+      "title": "Free PDF Editor – Annotate & Sign Locally | PixelFlows",
+      "description": "Edit PDF documents directly in your browser. Add text, highlights, shapes, freehand drawings, signatures, and reorganize pages privately with no uploads.",
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "h1": "Edit PDF files online for free.",
+      "summary": "Add text, highlights, shapes, drawings, and signatures or rotate, delete, and reorder pages directly inside your browser — zero uploads required."
+    },
+    {
+      "path": "/merge-pdf",
+      "route": {
+        "kind": "tool",
+        "presetId": "merge-pdf"
+      },
+      "title": "Merge PDF Online Free – Combine PDFs Fast | PixelFlows",
+      "description": "Combine multiple PDF reports, invoices, and scanned files in any order into one clean document directly inside your browser without uploading a single byte.",
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "h1": "Merge multiple PDF files into one.",
+      "summary": "Combine reports, invoices, and scanned PDFs in any order into a single clean document locally in your browser."
+    },
+    {
+      "path": "/split-pdf",
+      "route": {
+        "kind": "tool",
+        "presetId": "split-pdf"
+      },
+      "title": "Split & Extract PDF Pages Free Locally | PixelFlows",
+      "description": "Select PDF pages visually or type page ranges like 1-3, 5 to export a single clean PDF or split every page into a ZIP archive right in your browser.",
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "h1": "Split PDF or extract specific pages.",
+      "summary": "Select pages visually or enter ranges like 1-3, 5 to export one new PDF or individual files inside a ZIP archive."
+    },
+    {
+      "path": "/rotate-pdf",
+      "route": {
+        "kind": "tool",
+        "presetId": "rotate-pdf"
+      },
+      "title": "Rotate & Organize PDF Pages Online Free | PixelFlows",
+      "description": "Fix sideways PDF scans, rotate single or all pages 90 degrees, drag to reorder, delete unwanted sheets, and add blank pages privately in your browser.",
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "h1": "Rotate, reorder, and delete PDF pages.",
+      "summary": "Fix sideways scans, rearrange page order, remove blank sheets, or insert blank pages without leaving your browser."
+    },
+    {
+      "path": "/watermark-pdf",
+      "route": {
+        "kind": "tool",
+        "presetId": "watermark-pdf"
+      },
+      "title": "Watermark & Number PDF Pages Online Free | PixelFlows",
+      "description": "Stamp custom diagonal text watermarks and automatic page numbering across multi-page PDF documents privately inside your browser with zero file uploads.",
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "h1": "Add watermarks and page numbers to PDF.",
+      "summary": "Stamp custom diagonal watermarks and automatic page numbering across every page locally in your browser."
+    },
+    {
+      "path": "/sign-pdf",
+      "route": {
+        "kind": "tool",
+        "presetId": "sign-pdf"
+      },
+      "title": "Sign PDF Online Free – Draw or Type Name | PixelFlows",
+      "description": "Create a crisp drawn or typed signature and place it anywhere on your PDF document directly in your browser. Zero uploads, zero sign-ups, 100% private.",
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "h1": "Sign PDF documents online for free.",
+      "summary": "Draw or type your signature locally and place it anywhere on your PDF pages with complete privacy."
+    },
+    {
+      "path": "/pdf-to-image",
+      "route": {
+        "kind": "tool",
+        "presetId": "pdf-to-image"
+      },
+      "title": "PDF to Images – Export PNG, JPG & WebP | PixelFlows",
+      "description": "Convert selected or all PDF pages into crisp high-resolution PNG, JPG, or WebP images locally and download individually or together inside a ZIP file.",
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "h1": "Convert PDF pages to PNG, JPG, or WebP.",
+      "summary": "Render every or selected PDF pages locally at up to 3× crisp resolution and download individually or as a ZIP."
+    },
+    {
+      "path": "/image-to-pdf",
+      "route": {
+        "kind": "tool",
+        "presetId": "image-to-pdf"
+      },
+      "title": "Images to PDF Converter – Free Local Tool | PixelFlows",
+      "description": "Turn JPG, PNG, and WebP photos into a neatly formatted multi-page PDF with custom US Letter, A4, orientation, and margin controls right in your browser.",
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "h1": "Convert images to a multi-page PDF.",
+      "summary": "Turn JPG, PNG, and WebP photos into a neatly formatted PDF with custom paper size, orientation, and margins."
+    },
+    {
+      "path": "/resume-builder",
+      "route": {
+        "kind": "tool",
+        "presetId": "resume-builder"
+      },
+      "title": "Free Resume Builder – ATS PDF Resumes | PixelFlows",
+      "description": "Build clean, modern, ATS-friendly resumes directly inside your browser. Choose templates, customize colors, auto-save drafts locally, and export vector PDFs.",
+      "priority": "0.8",
+      "changefreq": "weekly",
+      "h1": "Resume Builder",
+      "summary": "Create, preview, and export crisp vector PDF resumes directly in your browser — auto-saved locally with zero sign-ups."
+    },
+    {
+      "path": "/resize-png",
+      "route": {
+        "kind": "tool",
+        "presetId": "resize-png"
+      },
+      "title": "Resize PNG Online Free – Keep Transparency | PixelFlows",
+      "description": "Resize transparent PNG graphics and screenshots to exact pixel dimensions or percentages locally in your browser while preserving crisp edges and alpha.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Resize PNG images online for free.",
+      "summary": "Resize transparent PNG graphics locally in your browser while preserving crisp edges and full alpha transparency."
+    },
+    {
+      "path": "/resize-jpg",
+      "route": {
+        "kind": "tool",
+        "presetId": "resize-jpg"
+      },
+      "title": "Resize JPG Online Free – Fast Photo Tool | PixelFlows",
+      "description": "Resize JPEG photographs to exact pixel widths, heights, print units, or percentages with adjustable quality directly in your browser with zero uploads.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Resize JPG images online for free.",
+      "summary": "Resize JPEG photos to exact dimensions or percentages with customizable quality — processed 100% locally."
+    },
+    {
+      "path": "/resize-webp",
+      "route": {
+        "kind": "tool",
+        "presetId": "resize-webp"
+      },
+      "title": "Resize WebP Online Free – Browser Tool | PixelFlows",
+      "description": "Scale modern WebP images to exact dimensions or percentages privately in your browser with full alpha transparency preservation and quality adjustments.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Resize WebP images online for free.",
+      "summary": "Scale modern WebP images cleanly inside your browser with full transparency and quality control."
+    },
+    {
+      "path": "/crop-png",
+      "route": {
+        "kind": "tool",
+        "presetId": "crop-png"
+      },
+      "title": "Crop PNG Online Free – Transparent Export | PixelFlows",
+      "description": "Trim PNG graphics to exact pixel bounds or square and widescreen ratios inside your browser while keeping full alpha transparency and zero uploads.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Crop PNG images online for free.",
+      "summary": "Trim PNG images to exact pixel bounds or square/widescreen ratios while keeping full alpha transparency."
+    },
+    {
+      "path": "/crop-jpg",
+      "route": {
+        "kind": "tool",
+        "presetId": "crop-jpg"
+      },
+      "title": "Crop JPG Online Free – Precision Cropper | PixelFlows",
+      "description": "Crop JPEG photographs with exact X and Y pixel coordinates, drag handles, and aspect ratio locks locally in your browser without uploading your files.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Crop JPG images online for free.",
+      "summary": "Crop JPEG photos with precision X/Y coordinates and aspect ratio locks without uploading a single byte."
+    },
+    {
+      "path": "/crop-webp",
+      "route": {
+        "kind": "tool",
+        "presetId": "crop-webp"
+      },
+      "title": "Crop WebP Online Free – Exact Framing Tool | PixelFlows",
+      "description": "Frame and cut WebP graphics directly in your browser with interactive crop handles, aspect ratio presets, and crisp instant export with zero uploads.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Crop WebP images online for free.",
+      "summary": "Cut and frame WebP graphics right in your browser with interactive drag handles and instant export."
+    },
+    {
+      "path": "/compress-jpeg",
+      "route": {
+        "kind": "tool",
+        "presetId": "compress-jpeg"
+      },
+      "title": "Compress JPEG Online – Reduce JPG Size | PixelFlows",
+      "description": "Reduce JPEG photo file sizes dramatically in your browser with live quality sliders or binary-search target KB optimization and instant file preview.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Compress JPEG images online for free.",
+      "summary": "Reduce JPG photo file sizes dramatically with custom quality or binary-search target KB compression."
+    },
+    {
+      "path": "/png-compressor",
+      "route": {
+        "kind": "tool",
+        "presetId": "png-compressor"
+      },
+      "title": "PNG Compressor Online – Optimize PNG Files | PixelFlows",
+      "description": "Optimize PNG graphics locally in your browser or convert to smaller WebP and JPG files with instant side-by-side size preview and zero server uploads.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Optimize PNG images online for free.",
+      "summary": "Optimize PNG images locally or convert to smaller WebP/JPG output with full visual preview."
+    },
+    {
+      "path": "/webp-compressor",
+      "route": {
+        "kind": "tool",
+        "presetId": "webp-compressor"
+      },
+      "title": "WebP Compressor Online – Shrink WebP Size | PixelFlows",
+      "description": "Dial in WebP compression quality or target an exact KB file size locally in your browser while preserving alpha transparency and crisp visual detail.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Compress WebP images online for free.",
+      "summary": "Dial in WebP quality or hit an exact KB file size target while preserving transparency."
+    },
+    {
+      "path": "/png-converter",
+      "route": {
+        "kind": "tool",
+        "presetId": "png-converter"
+      },
+      "title": "PNG Converter Online – Export Lossless PNG | PixelFlows",
+      "description": "Convert JPG, WebP, GIF, and BMP files into crisp lossless PNG images instantaneously inside your browser with full privacy and zero file uploads.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Convert images to PNG online for free.",
+      "summary": "Turn JPG, WebP, GIF, or BMP files into lossless PNG images directly in your browser."
+    },
+    {
+      "path": "/jpg-converter",
+      "route": {
+        "kind": "tool",
+        "presetId": "jpg-converter"
+      },
+      "title": "JPG Converter Online – Export Clean JPEG | PixelFlows",
+      "description": "Convert PNG, WebP, GIF, and BMP files into universal JPG images in your browser with clean white background fill for transparent pixels and no uploads.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Convert images to JPG online for free.",
+      "summary": "Convert PNG, WebP, GIF, or BMP files into universal JPG format with crisp white background fill."
+    },
+    {
+      "path": "/webp-converter",
+      "route": {
+        "kind": "tool",
+        "presetId": "webp-converter"
+      },
+      "title": "WebP Converter Online – Fast Web Images | PixelFlows",
+      "description": "Convert images into lightweight modern WebP format for faster website loading directly inside your browser with adjustable quality and zero uploads.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Convert images to WebP online for free.",
+      "summary": "Convert images into lightweight modern WebP format for faster websites — processed locally."
+    },
+    {
+      "path": "/gif-converter",
+      "route": {
+        "kind": "tool",
+        "presetId": "gif-converter"
+      },
+      "title": "GIF Converter – Export PNG, JPG or WebP | PixelFlows",
+      "description": "Convert static GIF frames into crisp PNG, JPG, or WebP image files instantly in your browser with local processing and zero external server uploads.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Convert GIF images online for free.",
+      "summary": "Convert static GIF frames to crisp PNG, JPG, or WebP files instantly inside your browser."
+    },
+    {
+      "path": "/webp-to-png",
+      "route": {
+        "kind": "tool",
+        "presetId": "webp-to-png"
+      },
+      "title": "WebP to PNG Converter – Free Local Export | PixelFlows",
+      "description": "Export WebP images as universally compatible lossless PNG files directly inside your browser while keeping alpha transparency intact and zero uploads.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Convert WebP to PNG online for free.",
+      "summary": "Export WebP images as universally compatible lossless PNG files with alpha transparency intact."
+    },
+    {
+      "path": "/webp-to-jpg",
+      "route": {
+        "kind": "tool",
+        "presetId": "webp-to-jpg"
+      },
+      "title": "WebP to JPG Converter – Fast Browser Tool | PixelFlows",
+      "description": "Convert WebP images into high-compatibility JPG photos privately in your browser with solid white background handling for transparent regions.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Convert WebP to JPG online for free.",
+      "summary": "Convert WebP images into high-compatibility JPG files with solid white background handling."
+    },
+    {
+      "path": "/png-to-jpg",
+      "route": {
+        "kind": "tool",
+        "presetId": "png-to-jpg"
+      },
+      "title": "PNG to JPG Converter – Clean White Fill | PixelFlows",
+      "description": "Convert PNG files into smaller JPG images locally in your browser. Transparent pixels are cleanly filled with solid white instead of turning black.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Convert PNG to JPG online for free.",
+      "summary": "Convert PNG files to smaller JPG images locally, automatically filling transparent regions with solid white."
+    },
+    {
+      "path": "/jpg-to-png",
+      "route": {
+        "kind": "tool",
+        "presetId": "jpg-to-png"
+      },
+      "title": "JPG to PNG Converter – Free Lossless Tool | PixelFlows",
+      "description": "Convert JPEG photographs into lossless PNG files instantaneously inside your browser with full privacy, zero watermarks, and zero server uploads.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Convert JPG to PNG online for free.",
+      "summary": "Convert JPEG photos into lossless PNG files instantaneously inside your browser."
+    },
+    {
+      "path": "/jpg-to-webp",
+      "route": {
+        "kind": "tool",
+        "presetId": "jpg-to-webp"
+      },
+      "title": "JPG to WebP Converter – Shrink Photos Fast | PixelFlows",
+      "description": "Shrink JPEG photos into fast-loading modern WebP files with adjustable quality sliders directly inside your browser without uploading a single file.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Convert JPG to WebP online for free.",
+      "summary": "Shrink JPEG photos into fast-loading WebP files with adjustable quality — zero uploads required."
+    },
+    {
+      "path": "/preset-instagram-post",
+      "route": {
+        "kind": "tool",
+        "presetId": "preset-instagram-post"
+      },
+      "title": "Instagram Post Resizer (1080×1080) Free | PixelFlows",
+      "description": "Resize photos to exact 1080×1080 square pixels for crisp Instagram feed posts directly inside your browser with instant download and zero uploads.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Resize for Instagram Post (1080 × 1080).",
+      "summary": "Pre-configured square 1080 × 1080 px dimensions for crisp Instagram feed uploads."
+    },
+    {
+      "path": "/preset-instagram-story",
+      "route": {
+        "kind": "tool",
+        "presetId": "preset-instagram-story"
+      },
+      "title": "Instagram Story Resizer (1080×1920) Free | PixelFlows",
+      "description": "Resize images to exact 9:16 vertical 1080×1920 pixels for Instagram Stories and Reels covers locally in your browser with fast private export.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Resize for Instagram Story (1080 × 1920).",
+      "summary": "Pre-configured 9:16 vertical 1080 × 1920 px dimensions for Instagram Stories and Reels covers."
+    },
+    {
+      "path": "/preset-youtube-thumbnail",
+      "route": {
+        "kind": "tool",
+        "presetId": "preset-youtube-thumbnail"
+      },
+      "title": "YouTube Thumbnail Resizer (1280×720) Free | PixelFlows",
+      "description": "Resize video thumbnails to exact 16:9 HD 1280×720 pixels for YouTube uploads locally in your browser with target KB compression and zero uploads.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Resize for YouTube Thumbnail (1280 × 720).",
+      "summary": "Pre-configured 16:9 HD 1280 × 720 px dimensions ready for YouTube video thumbnails."
+    },
+    {
+      "path": "/preset-facebook-cover",
+      "route": {
+        "kind": "tool",
+        "presetId": "preset-facebook-cover"
+      },
+      "title": "Facebook Cover Resizer (820×312) Free | PixelFlows",
+      "description": "Resize banners to exact 820×312 pixels tailored for sharp Facebook profile covers right inside your browser with fast, private local processing.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Resize for Facebook Cover (820 × 312).",
+      "summary": "Pre-configured 820 × 312 px banner dimensions tailored for Facebook profile covers."
+    },
+    {
+      "path": "/preset-twitter-header",
+      "route": {
+        "kind": "tool",
+        "presetId": "preset-twitter-header"
+      },
+      "title": "Twitter / X Header Resizer (1500×500) | PixelFlows",
+      "description": "Resize banner images to exact 3:1 widescreen 1500×500 pixels for Twitter and X headers directly in your browser with zero account sign-ups or uploads.",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "h1": "Resize for Twitter/X Header (1500 × 500).",
+      "summary": "Pre-configured 3:1 widescreen 1500 × 500 px banner dimensions for X / Twitter headers."
+    },
+    {
+      "path": "/about",
+      "route": {
+        "kind": "page",
+        "pageId": "about"
+      },
+      "title": "About Us – Free Local Browser Tool Suite | PixelFlows",
+      "description": "Learn about PixelFlows and our mission to deliver fast, free, and genuinely private image editing, PDF tools, and resume building inside your browser.",
+      "priority": "0.6",
+      "changefreq": "monthly",
+      "h1": "Fast, Private Image Tools Built Directly for Your Browser",
+      "summary": "Our mission is to make everyday image resizing, cropping, compression, and format conversion instant, free, and genuinely private—without paywalls, watermarks, or forced account sign-ups."
+    },
+    {
+      "path": "/privacy",
+      "route": {
+        "kind": "page",
+        "pageId": "privacy"
+      },
+      "title": "Privacy Policy – Local File Processing | PixelFlows",
+      "description": "Read how PixelFlows processes your images and PDFs strictly in local browser memory with zero uploads, plus disclosures on storage and ad cookies.",
+      "priority": "0.6",
+      "changefreq": "monthly",
+      "h1": "Privacy Policy",
+      "summary": "Every image and document you open in PixelFlows is processed strictly inside your browser with zero server uploads. Read how local storage and third-party ad cookies are handled."
+    },
+    {
+      "path": "/terms",
+      "route": {
+        "kind": "page",
+        "pageId": "terms"
+      },
+      "title": "Terms of Service & User Ownership Rights | PixelFlows",
+      "description": "Review PixelFlows acceptable use guidelines, full user intellectual property ownership rights, warranty disclaimers, and limitation of liability terms.",
+      "priority": "0.6",
+      "changefreq": "monthly",
+      "h1": "Terms of Service",
+      "summary": "Review PixelFlows acceptable use guidelines, full user ownership rights over processed files, warranty disclaimers, and limitation of liability terms."
+    },
+    {
+      "path": "/contact",
+      "route": {
+        "kind": "page",
+        "pageId": "contact"
+      },
+      "title": "Contact Support & Send Feedback Today | PixelFlows",
+      "description": "Get in touch with the PixelFlows team for support, bug reports, or feature feedback via direct email support with typical 1–2 business day replies.",
+      "priority": "0.6",
+      "changefreq": "monthly",
+      "h1": "Contact Us",
+      "summary": "Have a feature suggestion, spotted a browser-specific bug, or need help with a specific format? Reach PixelFlows support at pritamramwork@gmail.com."
+    }
+  ]
+}
