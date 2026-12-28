@@ -60,6 +60,7 @@ import {
   buildPathForPage,
   buildPathForPreset,
   LEGACY_REDIRECTS,
+  normalizeRoutePath,
   PUBLIC_CANONICAL_ROUTES,
   resolveLegacyHashToPath,
   type CanonicalRouteEntry,
@@ -102,17 +103,18 @@ export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const normalizedPathname = useMemo(() => {
-    const p = location.pathname.replace(/\/+$/, '');
-    return p === '' ? '/' : p.toLowerCase();
-  }, [location.pathname]);
+  const normalizedPathname = useMemo(
+    () => normalizeRoutePath(location.pathname),
+    [location.pathname]
+  );
 
   const matchedCanonicalEntry: CanonicalRouteEntry | null = useMemo(
     () => PUBLIC_CANONICAL_ROUTES.find((entry) => entry.path === normalizedPathname) ?? null,
     [normalizedPathname]
   );
 
-  const isLegacyRedirect = Boolean(LEGACY_REDIRECTS[normalizedPathname]);
+  const legacyKey = normalizedPathname === '/' ? '/' : normalizedPathname.replace(/\/+$/, '');
+  const isLegacyRedirect = Boolean(LEGACY_REDIRECTS[legacyKey]);
   const isNotFound = !matchedCanonicalEntry && !isLegacyRedirect;
 
   const initialPreset = useMemo(

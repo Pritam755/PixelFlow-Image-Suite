@@ -75,10 +75,11 @@ test('all 45 generated dist/**/index.html files have self-canonical, unique tags
   const seenCanonicals = new Set<string>();
 
   for (const entry of PUBLIC_CANONICAL_ROUTES) {
+    const slug = entry.path.replace(/^\/+|\/+$/g, '');
     const filePath =
       entry.path === '/'
         ? path.join(DIST, 'index.html')
-        : path.join(DIST, entry.path.slice(1), 'index.html');
+        : path.join(DIST, slug, 'index.html');
 
     assert.ok(fs.existsSync(filePath), `Missing prerendered HTML: ${filePath}`);
     const html = fs.readFileSync(filePath, 'utf8');
@@ -88,6 +89,7 @@ test('all 45 generated dist/**/index.html files have self-canonical, unique tags
     assert.ok(canonicalMatch, `Missing canonical on ${entry.path}`);
     const canonical = decodeHtml(canonicalMatch[1]);
     assert.equal(canonical, expectedCanonical, `Wrong canonical on ${entry.path}: ${canonical}`);
+    assert.ok(canonical.endsWith('/'), `Canonical must end with /: ${canonical}`);
     assert.ok(!seenCanonicals.has(canonical), `Duplicate canonical: ${canonical}`);
     seenCanonicals.add(canonical);
 
@@ -124,7 +126,14 @@ test('all 45 generated dist/**/index.html files have self-canonical, unique tags
     assert.equal(h1Matches.length, 1, `Expected 1 H1 on ${entry.path}, got ${h1Matches.length}`);
     assert.equal(decodeHtml(h1Matches[0][1].trim()), entry.h1, `Rendered fallback H1 mismatch on ${entry.path}`);
 
-    assert.match(bodyMatch[1], /<nav\b[^>]*>[\s\S]*?<a\s+href="\/resume-builder"/i);
+    const navMatch = bodyMatch[1].match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/i);
+    assert.ok(navMatch, `Missing <nav> on ${entry.path}`);
+    const navHrefs = [...navMatch[1].matchAll(/<a\s+href="([^"]+)"/gi)].map((m) => m[1]);
+    assert.ok(navHrefs.includes('/resume-builder/'), `Missing /resume-builder/ nav link on ${entry.path}`);
+    for (const href of navHrefs) {
+      assert.ok(href.startsWith('/'), `Nav href must start with /: ${href}`);
+      assert.ok(href.endsWith('/'), `Nav href must end with /: ${href}`);
+    }
 
     const scriptSrcs = [...html.matchAll(/<script\b[^>]*\btype="module"[^>]*\bsrc="([^"]+)"/gi)].map(
       (m) => m[1]

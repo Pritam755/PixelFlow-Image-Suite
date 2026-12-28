@@ -9,26 +9,26 @@ const TEMPLATE_PATH = path.join(DIST_DIR, 'index.html');
 
 const NAV_LINKS = [
   { href: '/', label: 'Image Resizer' },
-  { href: '/bulk-resize', label: 'Bulk Resize' },
-  { href: '/crop', label: 'Crop Image' },
-  { href: '/compress', label: 'Image Compressor' },
-  { href: '/convert', label: 'Image Converter' },
-  { href: '/rotate', label: 'Rotate & Flip' },
-  { href: '/color-picker', label: 'Color Picker' },
-  { href: '/image-enlarger', label: 'Image Enlarger' },
-  { href: '/pdf-editor', label: 'PDF Editor' },
-  { href: '/merge-pdf', label: 'Merge PDF' },
-  { href: '/split-pdf', label: 'Split PDF' },
-  { href: '/rotate-pdf', label: 'Rotate PDF' },
-  { href: '/watermark-pdf', label: 'Watermark PDF' },
-  { href: '/sign-pdf', label: 'Sign PDF' },
-  { href: '/pdf-to-image', label: 'PDF to Images' },
-  { href: '/image-to-pdf', label: 'Images to PDF' },
-  { href: '/resume-builder', label: 'Resume Builder' },
-  { href: '/about', label: 'About' },
-  { href: '/privacy', label: 'Privacy Policy' },
-  { href: '/terms', label: 'Terms of Service' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/bulk-resize/', label: 'Bulk Resize' },
+  { href: '/crop/', label: 'Crop Image' },
+  { href: '/compress/', label: 'Image Compressor' },
+  { href: '/convert/', label: 'Image Converter' },
+  { href: '/rotate/', label: 'Rotate & Flip' },
+  { href: '/color-picker/', label: 'Color Picker' },
+  { href: '/image-enlarger/', label: 'Image Enlarger' },
+  { href: '/pdf-editor/', label: 'PDF Editor' },
+  { href: '/merge-pdf/', label: 'Merge PDF' },
+  { href: '/split-pdf/', label: 'Split PDF' },
+  { href: '/rotate-pdf/', label: 'Rotate PDF' },
+  { href: '/watermark-pdf/', label: 'Watermark PDF' },
+  { href: '/sign-pdf/', label: 'Sign PDF' },
+  { href: '/pdf-to-image/', label: 'PDF to Images' },
+  { href: '/image-to-pdf/', label: 'Images to PDF' },
+  { href: '/resume-builder/', label: 'Resume Builder' },
+  { href: '/about/', label: 'About' },
+  { href: '/privacy/', label: 'Privacy Policy' },
+  { href: '/terms/', label: 'Terms of Service' },
+  { href: '/contact/', label: 'Contact' },
 ];
 
 function escapeHtml(value) {
@@ -133,7 +133,8 @@ function main() {
 
   let writtenCount = 0;
   for (const entry of routes) {
-    const normalizedPath = entry.path === '/' ? '/' : entry.path.replace(/\/+$/, '');
+    const slug = entry.path.replace(/^\/+|\/+$/g, '');
+    const normalizedPath = slug ? `/${slug}/` : '/';
     const canonicalUrl = `${siteOrigin}${normalizedPath}`;
     const escapedTitle = escapeHtml(entry.title);
     const escapedDesc = escapeHtml(entry.description);
@@ -210,7 +211,7 @@ function main() {
     const outPath =
       normalizedPath === '/'
         ? path.join(DIST_DIR, 'index.html')
-        : path.join(DIST_DIR, normalizedPath.slice(1), 'index.html');
+        : path.join(DIST_DIR, slug, 'index.html');
 
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, html, 'utf8');

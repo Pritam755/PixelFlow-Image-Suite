@@ -49,14 +49,14 @@ export function NotFoundPage() {
               <span>Image Resizer</span>
             </Link>
             <Link
-              to="/pdf-editor"
+              to="/pdf-editor/"
               className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] text-xs font-semibold text-[#334155] dark:text-[#CBD5E1] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
             >
               <FileText className="w-3.5 h-3.5" aria-hidden="true" />
               <span>PDF Editor</span>
             </Link>
             <Link
-              to="/resume-builder"
+              to="/resume-builder/"
               className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] text-xs font-semibold text-[#334155] dark:text-[#CBD5E1] hover:border-[#2563EB] dark:hover:border-[#60A5FA] hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
             >
               <FileUser className="w-3.5 h-3.5" aria-hidden="true" />

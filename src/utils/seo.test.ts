@@ -50,8 +50,9 @@ test('all canonical routes have unique 50-60 char titles, unique 140-160 char de
 
   for (const r of PUBLIC_CANONICAL_ROUTES) {
     assert.ok(r.path.startsWith('/'), `Path must start with /: ${r.path}`);
+    assert.ok(!r.path.includes('//'), `Path must not contain double slash: ${r.path}`);
     if (r.path !== '/') {
-      assert.ok(!r.path.endsWith('/'), `Non-root path must not have trailing slash: ${r.path}`);
+      assert.ok(r.path.endsWith('/'), `Non-root canonical path must end with trailing slash: ${r.path}`);
     }
     assert.equal(r.path, r.path.toLowerCase(), `Path must be lowercase: ${r.path}`);
     assert.ok(!r.path.includes('#'), `Path must not contain hash: ${r.path}`);
@@ -91,6 +92,8 @@ test('public/sitemap.xml matches every canonical route character-for-character w
   }
   for (const loc of locs) {
     assert.ok(loc.startsWith('https://pixelflows.xyz/'));
+    assert.ok(loc.endsWith('/'), `Sitemap URL must end with trailing slash: ${loc}`);
+    assert.ok(!loc.replace('https://', '').includes('//'), `Sitemap URL must not contain double slash: ${loc}`);
     assert.ok(!loc.includes('#'));
     assert.ok(!loc.includes('404'));
   }

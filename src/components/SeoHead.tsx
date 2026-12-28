@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { SITE_ORIGIN } from '../utils/routing';
+import { normalizeRoutePath, SITE_ORIGIN } from '../utils/routing';
 
 interface SeoHeadProps {
   title: string;
@@ -42,7 +42,7 @@ export function SeoHead({
   robots = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
 }: SeoHeadProps) {
   useEffect(() => {
-    const normalizedPath = canonicalPath === '/' ? '/' : canonicalPath.replace(/\/+$/, '');
+    const normalizedPath = normalizeRoutePath(canonicalPath);
     const canonicalUrl = `${SITE_ORIGIN}${normalizedPath}`;
     const ogImageUrl = `${SITE_ORIGIN}/og-image.png`;
 

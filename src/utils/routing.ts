@@ -32,45 +32,52 @@ export interface CanonicalRouteEntry {
 
 const INFO_PAGES: Set<string> = new Set(['about', 'privacy', 'terms', 'contact']);
 
+export function normalizeRoutePath(rawPath: string): string {
+  const cleaned = rawPath.trim().replace(/\/+$/, '').toLowerCase();
+  if (!cleaned || cleaned === '/') return '/';
+  const withLeading = cleaned.startsWith('/') ? cleaned : `/${cleaned}`;
+  return `${withLeading}/`;
+}
+
 export const PRESET_TO_PATH: Record<string, string> = {
   'image-resizer': '/',
-  'bulk-resize': '/bulk-resize',
-  'bulk-batch-resize': '/bulk-resize',
-  'crop-image': '/crop',
-  'image-compressor': '/compress',
-  'image-converter': '/convert',
-  'rotate-image': '/rotate',
-  'flip-image': '/flip-image',
-  'color-picker': '/color-picker',
-  'image-enlarger': '/image-enlarger',
-  'pdf-editor': '/pdf-editor',
-  'merge-pdf': '/merge-pdf',
-  'split-pdf': '/split-pdf',
-  'rotate-pdf': '/rotate-pdf',
-  'watermark-pdf': '/watermark-pdf',
-  'sign-pdf': '/sign-pdf',
-  'pdf-to-image': '/pdf-to-image',
-  'image-to-pdf': '/image-to-pdf',
-  'resume-builder': '/resume-builder',
+  'bulk-resize': '/bulk-resize/',
+  'bulk-batch-resize': '/bulk-resize/',
+  'crop-image': '/crop/',
+  'image-compressor': '/compress/',
+  'image-converter': '/convert/',
+  'rotate-image': '/rotate/',
+  'flip-image': '/flip-image/',
+  'color-picker': '/color-picker/',
+  'image-enlarger': '/image-enlarger/',
+  'pdf-editor': '/pdf-editor/',
+  'merge-pdf': '/merge-pdf/',
+  'split-pdf': '/split-pdf/',
+  'rotate-pdf': '/rotate-pdf/',
+  'watermark-pdf': '/watermark-pdf/',
+  'sign-pdf': '/sign-pdf/',
+  'pdf-to-image': '/pdf-to-image/',
+  'image-to-pdf': '/image-to-pdf/',
+  'resume-builder': '/resume-builder/',
 };
 
 export const LEGACY_REDIRECTS: Record<string, string> = {
   '/resize': '/',
   '/image-resizer': '/',
-  '/crop-image': '/crop',
-  '/image-compressor': '/compress',
-  '/image-converter': '/convert',
-  '/rotate-flip': '/rotate',
-  '/rotate-image': '/rotate',
-  '/bulk-batch-resize': '/bulk-resize',
-  '/pdf': '/pdf-editor',
-  '/edit-pdf': '/pdf-editor',
-  '/organize-pdf': '/rotate-pdf',
-  '/pdf-to-jpg': '/pdf-to-image',
-  '/pdf-to-png': '/pdf-to-image',
-  '/jpg-to-pdf': '/image-to-pdf',
-  '/resume': '/resume-builder',
-  '/cv': '/resume-builder',
+  '/crop-image': '/crop/',
+  '/image-compressor': '/compress/',
+  '/image-converter': '/convert/',
+  '/rotate-flip': '/rotate/',
+  '/rotate-image': '/rotate/',
+  '/bulk-batch-resize': '/bulk-resize/',
+  '/pdf': '/pdf-editor/',
+  '/edit-pdf': '/pdf-editor/',
+  '/organize-pdf': '/rotate-pdf/',
+  '/pdf-to-jpg': '/pdf-to-image/',
+  '/pdf-to-png': '/pdf-to-image/',
+  '/jpg-to-pdf': '/image-to-pdf/',
+  '/resume': '/resume-builder/',
+  '/cv': '/resume-builder/',
 };
 
 export const PUBLIC_CANONICAL_ROUTES: CanonicalRouteEntry[] =
@@ -134,15 +141,18 @@ export function buildPathForPreset(presetId: string): string {
   if (mapped) return mapped;
   const entry = ROUTE_BY_PRESET.get(presetId);
   if (entry) return entry.path;
-  return `/${presetId}`;
+  return normalizeRoutePath(`/${presetId}`);
 }
 
 export function buildPathForPage(pageId: InfoPageId): string {
-  return `/${pageId}`;
+  return normalizeRoutePath(`/${pageId}`);
 }
 
 export function buildHashForPreset(presetId: string): string {
-  const slug = presetId === 'image-resizer' ? 'resize' : buildPathForPreset(presetId).replace(/^\//, '');
+  const slug =
+    presetId === 'image-resizer'
+      ? 'resize'
+      : buildPathForPreset(presetId).replace(/^\/+|\/+$/g, '');
   return `#/${slug}`;
 }
 
@@ -154,7 +164,7 @@ export function resolveLegacyHashToPath(rawHash: string): string | null {
   if (!rawHash || !rawHash.startsWith('#/')) return null;
   const cleaned = rawHash.replace(/^#/, '').replace(/^\/+/, '').replace(/\/+$/, '').toLowerCase();
   if (!cleaned) return '/';
-  if (INFO_PAGES.has(cleaned)) return `/${cleaned}`;
+  if (INFO_PAGES.has(cleaned)) return normalizeRoutePath(`/${cleaned}`);
   const presetId = SLUG_TO_PRESET[cleaned];
   if (presetId) return buildPathForPreset(presetId);
   return null;

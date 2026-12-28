@@ -35,8 +35,8 @@ function flattenCopyText(path: string): string {
 test('every non-legal canonical route (41 routes) has a dedicated How-To entry', () => {
   assert.equal(NON_LEGAL_ROUTES.length, 41);
   for (const entry of NON_LEGAL_ROUTES) {
-    const guide = ROUTE_HOW_TO_GUIDES[entry.path];
-    assert.ok(guide, `Missing ROUTE_HOW_TO_GUIDES entry for ${entry.path}`);
+    const guide = getRouteCopy(entry.path).howTo;
+    assert.ok(guide, `Missing How-To entry for ${entry.path}`);
     assert.ok(guide.heading.trim().length > 10, `Heading too short for ${entry.path}`);
     assert.ok(guide.subtitle.trim().length > 15, `Subtitle too short for ${entry.path}`);
     assert.equal(guide.steps.length, 3, `Expected 3 steps for ${entry.path}`);
@@ -55,7 +55,7 @@ test('every non-legal canonical route (41 routes) has a dedicated How-To entry',
 test('all How-To headings are unique across the 41 tool/preset routes', () => {
   const seen = new Map<string, string>();
   for (const entry of NON_LEGAL_ROUTES) {
-    const heading = ROUTE_HOW_TO_GUIDES[entry.path].heading;
+    const heading = getRouteCopy(entry.path).howTo.heading;
     assert.ok(
       !seen.has(heading),
       `Duplicate How-To heading "${heading}" shared by ${seen.get(heading)} and ${entry.path}`
@@ -65,10 +65,10 @@ test('all How-To headings are unique across the 41 tool/preset routes', () => {
 });
 
 test('only the homepage uses "How to Edit Your Images in 3 Steps"', () => {
-  assert.equal(ROUTE_HOW_TO_GUIDES['/'].heading, 'How to Edit Your Images in 3 Steps');
+  assert.equal(getRouteCopy('/').howTo.heading, 'How to Edit Your Images in 3 Steps');
   for (const entry of NON_LEGAL_ROUTES) {
     if (entry.path === '/') continue;
-    const heading = ROUTE_HOW_TO_GUIDES[entry.path].heading;
+    const heading = getRouteCopy(entry.path).howTo.heading;
     assert.ok(
       !heading.includes('How to Edit Your Images'),
       `Route ${entry.path} must not reuse homepage heading: "${heading}"`

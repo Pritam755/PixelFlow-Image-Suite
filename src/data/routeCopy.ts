@@ -1722,13 +1722,14 @@ const PDF_ONLY_PATHS = new Set([
 const PDF_IMAGE_PATHS = new Set(['/pdf-to-image', '/image-to-pdf']);
 
 export function getRouteCopy(canonicalPath: string): RouteCopyEntry {
-  const howTo = ROUTE_HOW_TO_GUIDES[canonicalPath] ?? ROUTE_HOW_TO_GUIDES['/'];
-  const features = PDF_ONLY_PATHS.has(canonicalPath)
+  const key = canonicalPath === '/' ? '/' : canonicalPath.replace(/\/+$/, '') || '/';
+  const howTo = ROUTE_HOW_TO_GUIDES[key] ?? ROUTE_HOW_TO_GUIDES['/'];
+  const features = PDF_ONLY_PATHS.has(key)
     ? PDF_FEATURES
-    : PDF_IMAGE_PATHS.has(canonicalPath)
+    : PDF_IMAGE_PATHS.has(key)
     ? PDF_IMAGE_FEATURES
     : IMAGE_FEATURES;
-  const faq = FAQ_BY_ROUTE[canonicalPath] ?? IMAGE_DEFAULT_FAQ;
+  const faq = FAQ_BY_ROUTE[key] ?? IMAGE_DEFAULT_FAQ;
 
   return { howTo, features, faq };
 }
